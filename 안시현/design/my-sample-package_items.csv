@@ -1,0 +1,6 @@
+﻿package_id,day,seq,place_id,product_id,item,unit_price,quantity,amount,price_kind,pick_reason,source
+PKG-FIRST-2,1,1,S06,,디럭스 1박 (최대 3인),70000,1,70000,판매가(최저),"""오리요리거리 도보 6분"" 표시, 조식",여기어때; walk_times W04
+PKG-FIRST-2,1,2,,P3,오미 웰컴 키트,9000,1,9000,예시 가격(상상),팀 기획 상품 P3,design/products.md
+PKG-FIRST-2,1,3,P01,,반 마리,40000,1,40000,판매가,처음 온 손님에게 먹는 법을 알려 줌 (후기),ymatzip
+PKG-FIRST-2,2,1,R01,,산책,0,,0,무료,옛 기찻길을 따라 걷기,walk_times W01
+PKG-FIRST-2,2,2,P05,,1인분,15000,2,30000,판매가,"1인분이 있음, 10시 오픈",ymatzip

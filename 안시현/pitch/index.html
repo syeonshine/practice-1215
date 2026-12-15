@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6조 크리엑스 발표 — 오미 「광주식 보양, 한 그릇」</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#slide{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer;user-select:none}
+#page{position:fixed;right:12px;bottom:8px;font:14px system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:12px;opacity:0;transition:opacity .4s}
+#page.show{opacity:1}
+</style>
+</head>
+<body>
+<img id="slide" src="01.png" alt="표지: 광주식 보양, 한 그릇" draggable="false">
+<div id="page" role="status"></div>
+<!-- 넘기기: → ↓ 스페이스 PageDown 클릭 / 뒤로: ← ↑ PageUp / 처음·끝: Home End / 전체 화면: F -->
+<script>
+const TITLES = ['표지: 광주식 보양, 한 그릇','시장: TAM · SAM · SOM','상황 예시 1: 오리탕집 찾아보기','상황 예시 2: 긴 줄 앞에서',
+  '사이트 시안 1: 한 화면 비교','사이트 시안 2: 눌러 보면','캐릭터 1: 오미 만나기','캐릭터 2: 오미가 하는 일',
+  '기획전의 목적','굿즈 · 활동 프로그램','비즈니스 모델','마무리 · 팀원 소개'];
+const files = TITLES.map((_, i) => String(i + 1).padStart(2, '0') + '.png');
+files.forEach(f => new Image().src = f); // 넘길 때 끊기지 않게 미리 받기
+const img = document.getElementById('slide'), page = document.getElementById('page');
+let cur = 0, timer;
+function go(n){
+  cur = Math.max(0, Math.min(files.length - 1, n));
+  img.src = files[cur];
+  img.alt = TITLES[cur];
+  history.replaceState(null, '', '#' + (cur + 1));
+  page.textContent = (cur + 1) + ' / ' + files.length;
+  page.classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => page.classList.remove('show'), 1200);
+}
+addEventListener('keydown', e => {
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  const to = {ArrowRight:cur+1, ArrowDown:cur+1, PageDown:cur+1, ' ':cur+1, Enter:cur+1,
+              ArrowLeft:cur-1, ArrowUp:cur-1, PageUp:cur-1, Backspace:cur-1, Home:0, End:files.length-1}[e.key];
+  if(to !== undefined){ e.preventDefault(); go(to); }
+  else if(e.code === 'KeyF'){
+    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  }
+});
+// 화면 왼쪽 1/4을 누르면 뒤로, 나머지는 다음
+img.addEventListener('click', e => go(e.clientX < innerWidth / 4 ? cur - 1 : cur + 1));
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#faf6ea">
+  <title>그때 그 오리거리 시간여행 | 오리탕 거리</title>
+  <link rel="stylesheet" href="family-cook.css"><link rel="stylesheet" href="time-travel.css">
+</head>
+<body>
+  <a class="skip" href="#time-travel">시간여행으로 바로가기</a>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img src="images/logo.png" width="28" height="36" alt="">오리탕 거리</a><details class="site-menu"><summary aria-label="전체 메뉴 열기">전체 메뉴</summary><nav aria-label="전체 메뉴"><a href="experiences.html">체험 모아보기</a><a href="index.html">홈페이지</a><a href="history.html">거리 이야기</a><a href="family-cook.html">우리 가족 오리탕 만들기</a><a href="memory-studio.html">추억 사진관</a><a href="time-travel.html" aria-current="page">오리거리 시간여행</a><a href="hidden-street.html">숨은그림찾기</a><a href="street-puzzle.html">둘이 맞추는 골목 퍼즐</a><a href="sign-workshop.html">우리 집 간판 공방</a></nav></details></div></header>
+  <main id="time-travel" class="experience time-travel">
+    <a class="breadcrumb" href="experiences.html">체험 모아보기</a>
+    <div class="page-heading"><p class="eyebrow">가족과 함께 넘기는 골목의 시간</p><h1>그때 그 오리거리 시간여행</h1><p class="travel-intro">그림 속 이야기를 발견하고,<br>우리 가족의 추억도 꺼내보세요.</p></div>
+    <div class="era-tabs" role="tablist" aria-label="여행할 시대"><button id="era-0" type="button" role="tab" aria-controls="time-scene" aria-selected="true" data-era="0">1970년대</button><button id="era-1" type="button" role="tab" aria-controls="time-scene" aria-selected="false" data-era="1" tabindex="-1">1980년대</button><button id="era-2" type="button" role="tab" aria-controls="time-scene" aria-selected="false" data-era="2" tabindex="-1">오늘</button></div>
+    <section id="time-scene" class="time-panel" role="tabpanel" aria-labelledby="era-0">
+      <div class="scene-heading"><span id="era-label">1970년대</span><h2 id="era-title">한 그릇의 시작</h2><p id="era-intro">작은 식당의 두 표시를 눌러 이야기를 열어보세요.</p></div>
+      <figure class="scene-figure"><div class="scene-art"><img id="scene-image" src="images/time-1970s.png" alt="1970년대의 분위기를 상상한 수레와 식당 일러스트" width="1200" height="900"><button id="hotspot-0" class="hotspot" type="button" aria-haspopup="dialog" data-story-index="0"><span>1</span></button><button id="hotspot-1" class="hotspot" type="button" aria-haspopup="dialog" data-story-index="1"><span>2</span></button><p id="scene-error" class="scene-error" hidden>그림을 불러오지 못했어요. 아래 이야기 버튼으로 계속 살펴볼 수 있어요.</p></div><figcaption>시대 분위기를 상상한 일러스트 · 실제 기록 사진 아님</figcaption></figure>
+      <div class="discovery-list" aria-label="이 시대의 이야기"><button type="button" data-story-index="0"><span class="story-number">1</span><span id="story-label-0"></span><span id="story-read-0" class="read-label">열어보기</span></button><button type="button" data-story-index="1"><span class="story-number">2</span><span id="story-label-1"></span><span id="story-read-1" class="read-label">열어보기</span></button></div>
+      <div class="era-navigation"><button id="previous-era" type="button" disabled>이전 시대로</button><button id="next-era" type="button">다음 시대로</button></div>
+    </section>
+    <div class="journey-progress"><div><span>함께 발견한 이야기</span><span id="discovery-count" role="status" aria-live="polite">0 / 6</span></div><progress id="discovery-progress" value="0" max="6" aria-label="발견한 이야기 수"></progress></div>
+    <div class="omi-guide"><img src="images/omi-avatar.png" alt="" width="52" height="52"><p>가족과 이야기해보세요.<br><b>“함께 외식한 곳 중 어디가 가장 기억에 남아요?”</b></p></div>
+    <button id="open-record" class="primary" type="button">우리의 여행 기록 남기기</button>
+    <p class="record-help">몇 개를 발견했든, 지금의 이야기를 남길 수 있어요.</p>
+    <div class="travel-footer"><button id="journey-reset" type="button">처음부터 다시 둘러보기</button><a href="history.html">거리 이야기 더 읽기</a><a href="memory-studio.html">추억 사진관에서 기념사진 꾸미기</a></div>
+    <noscript>시간여행 체험을 하려면 브라우저의 자바스크립트를 켜주세요. <a href="history.html">거리 이야기 읽기</a></noscript>
+  <nav class="experience-bottom-nav" aria-label="체험 이전 화면"><a class="experience-back" href="experiences.html" aria-label="이전, 체험 목록으로 돌아가기">이전</a></nav></main>
+  <dialog id="story-dialog" class="story-dialog" aria-labelledby="story-title"><div class="dialog-top"><span id="story-era"></span><button type="button" data-close-story>닫기</button></div><p class="dialog-kicker">오미와 만나는 이야기 한 조각</p><h2 id="story-title" tabindex="-1"></h2><p id="story-fact" class="story-fact"></p><div class="family-question"><span>가족과 이야기해보세요</span><p id="story-question"></p></div><div class="dialog-actions"><button id="next-story" class="primary" type="button">다음 이야기</button><button class="secondary" type="button" data-close-story>골목으로 돌아가기</button></div></dialog>
+  <dialog id="record-dialog" class="record-dialog" aria-labelledby="record-title"><div class="dialog-top"><span>지금의 우리도, 골목의 이야기</span><button id="close-record" type="button">닫기</button></div><h2 id="record-title" tabindex="-1">우리의 시간여행 기록</h2><p id="record-summary" class="record-summary"></p><canvas id="journey-ticket" width="1080" height="1350" role="img" aria-label="시대와 발견한 이야기 수, 직접 적은 한마디가 담긴 여행 기록 미리보기"></canvas><label class="memo-label" for="family-memo">가족과 나눈 한마디 <span id="memo-count">0 / 40</span></label><input id="family-memo" type="text" maxlength="80" autocomplete="off" placeholder="예: 다음엔 우리 가족의 단골집에도 같이 가기로"><p class="memo-help">비워둬도 기록 이미지를 만들 수 있어요.</p><button id="save-ticket" class="primary" type="button">여행 기록 이미지 저장</button><button id="continue-travel" class="secondary" type="button">계속 골목 둘러보기</button><p id="record-status" class="status" role="status" aria-live="polite"></p></dialog>
+  <dialog id="travel-reset-dialog" aria-labelledby="travel-reset-title"><h2 id="travel-reset-title">첫 골목부터 다시 볼까요?</h2><p>발견한 이야기와 적어둔 한마디가 초기화돼요.<br>남기고 싶다면 먼저 여행 기록을 저장해주세요.</p><button id="confirm-reset" class="primary" type="button">응, 처음부터 둘러보기</button><button id="cancel-reset" class="secondary" type="button">지금 여행으로 돌아가기</button></dialog>
+  <script type="module" src="time-travel.mjs"></script>
+<script src="omi-bot.js?v=mobile-polish-20261202"></script></body>
+</html>

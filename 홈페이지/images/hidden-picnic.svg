@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 740">
+<defs><pattern id="blanket" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="#f3e6c6"/><path d="M0 0H64V32H0ZM0 0H32V64H0Z" fill="#c9956c" opacity=".42"/></pattern></defs>
+<rect width="800" height="740" fill="#e8efdc"/><path d="M0 0h800v223q-143-34-272 7T0 205Z" fill="#d5e7df"/><g fill="#fff9e9"><ellipse cx="331" cy="70" rx="63" ry="20"/><ellipse cx="645" cy="98" rx="81" ry="25"/></g>
+<circle cx="565" cy="65" r="30" fill="#ebcf86"/><path d="M0 431q149-88 305-8t495-7v324H0Z" fill="#c5d6a6"/>
+<path d="M166 172q-13 127-18 277" stroke="#a98b61" stroke-width="35" fill="none"/><path d="M151 268 91 216m65 3 65-55" stroke="#a98b61" stroke-width="19" fill="none" stroke-linecap="round"/>
+<g fill="#86a16a"><circle cx="92" cy="137" r="75"/><circle cx="176" cy="114" r="84"/><circle cx="237" cy="162" r="73"/><circle cx="125" cy="212" r="76"/><circle cx="203" cy="206" r="60"/></g><g fill="#a5bb7d"><circle cx="70" cy="165" r="24"/><circle cx="186" cy="84" r="32"/><circle cx="243" cy="153" r="22"/></g>
+<g fill="#91ab72"><ellipse cx="89" cy="275" rx="72" ry="33"/><ellipse cx="171" cy="298" rx="65" ry="32"/><ellipse cx="701" cy="433" rx="89" ry="34"/></g>
+<path d="M0 482q147 33 299-30t501-10" stroke="#e5d5b2" stroke-width="81" fill="none"/><path d="M0 473q147 33 299-30t501-10" stroke="#f4e6c8" stroke-width="49" fill="none"/>
+<g stroke="#927957" stroke-width="13" stroke-linecap="round"><path d="M548 280h190m-187 24h184m-173-67v128m158-128v128M544 328h198"/></g><path d="M576 242h131" stroke="#c1a173" stroke-width="13" stroke-linecap="round"/>
+<path d="M282 427h225l124 218H165Z" fill="url(#blanket)" stroke="#b48863" stroke-width="4"/><path d="M177 657h442" stroke="#f0e0ba" stroke-width="14" stroke-dasharray="4 8"/>
+<ellipse cx="354" cy="462" rx="34" ry="17" fill="#fff9e9" stroke="#bbad86" stroke-width="4"/><ellipse cx="468" cy="567" rx="36" ry="20" fill="#fff9e9" stroke="#bbad86" stroke-width="4"/>
+<g fill="#ebd7a6" stroke="#b99a66" stroke-width="4"><path d="M370 465h28v25h-28Z"/><path d="M400 470q23 0 9 14h-9" fill="none"/></g>
+<ellipse cx="617" cy="577" rx="31" ry="12" fill="#b2bc95"/><ellipse cx="93" cy="572" rx="36" ry="13" fill="#b2bc95"/>
+<g stroke="#78955d" stroke-width="3" fill="none"><path d="m50 646 6-22 7 22 8-16M693 646l6-22 7 22 8-16M146 383l6-22 7 22 8-16M455 355l6-22 7 22 8-16"/></g>
+<g fill="#e5bb7d"><circle cx="47" cy="631" r="6"/><circle cx="701" cy="628" r="6"/><circle cx="765" cy="510" r="6"/></g>
+<path d="M345 207q17-21 34 0m33 0q17-21 34 0" stroke="#849687" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="541" y="183" text-anchor="middle" fill="#536e45" font-size="28" font-family="sans-serif" font-weight="700">우리 가족의 느긋한 오후</text>
+</svg>

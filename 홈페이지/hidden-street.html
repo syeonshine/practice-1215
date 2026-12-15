@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#faf6ea"><title>오리거리 숨은그림찾기 | 오리탕 거리</title><link rel="stylesheet" href="family-cook.css"><link rel="stylesheet" href="hidden-street.css?v=lives-20261203"></head>
+<body>
+<a class="skip" href="#game">숨은그림찾기로 바로가기</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img src="images/logo.png" width="28" height="36" alt="">오리탕 거리</a><details class="site-menu"><summary>전체 메뉴</summary><nav aria-label="전체 메뉴"><a href="experiences.html">체험 모아보기</a><a href="index.html">홈페이지</a><a href="family-cook.html">우리 가족 오리탕 만들기</a><a href="memory-studio.html">추억 사진관</a><a href="time-travel.html">오리거리 시간여행</a><a href="hidden-street.html" aria-current="page">숨은그림찾기</a><a href="street-puzzle.html">둘이 맞추는 골목 퍼즐</a><a href="sign-workshop.html">우리 집 간판 공방</a></nav></details></div></header>
+<main class="experience hidden-street" id="game">
+  <a class="breadcrumb" href="experiences.html">체험 모아보기</a>
+  <div class="page-heading"><p class="eyebrow">기다리는 시간도, 함께 발견하는 시간</p><h1>오리거리 숨은그림찾기</h1><p class="intro">“저기 있네!” 가족과 눈을 맞추고,<br>골목·부엌·소풍 그림마다 숨은 물건을 찾아보세요.</p></div>
+  <section class="scene-selection" aria-labelledby="scene-picker-title">
+    <div class="scene-selection-heading"><h2 id="scene-picker-title">어떤 그림부터 찾아볼까요?</h2><span id="scene-total">0 / 3판 완성</span></div>
+    <div class="scene-picker" id="scene-picker" role="group" aria-label="숨은그림 판 선택"></div>
+    <p>그림마다 다른 물건 여섯 가지! 다른 판으로 갔다 와도 찾은 기록은 남아요.</p>
+  </section>
+  <section class="game-panel" aria-labelledby="scene-title">
+    <div class="game-top"><div><p class="small-label">틀린 곳을 누르면 하트가 하나 줄어요</p><h2 id="scene-title" tabindex="-1">오미네 골목에 놀러 왔어요</h2></div><span class="lives" id="lives" role="img" aria-label="남은 목숨 3개">♥♥♥</span></div>
+    <div class="progress-row"><span>함께 찾은 물건 <b id="count">0 / 6</b></span><progress id="progress" value="0" max="6" aria-label="함께 찾은 물건 수"></progress></div>
+    <div class="scene-toolbar"><span id="scene-help">그림 속 물건을 콕 눌러보세요</span><button id="zoom" type="button" aria-pressed="false" aria-controls="scene-scroll" disabled>크게 보기</button></div>
+    <div class="scene-scroll" id="scene-scroll" tabindex="0" role="region" aria-label="오미네 골목 그림. 크게 보기에서는 좌우로 움직일 수 있어요.">
+      <div class="street-scene" id="street-scene">
+        <svg class="street-art" viewBox="0 0 800 740" aria-hidden="true" focusable="false">
+          <defs><pattern id="paving" width="120" height="62" patternUnits="userSpaceOnUse"><path d="M0 61H120M60 0V61" fill="none" stroke="#d5c7a8" stroke-width="2" opacity=".4"/></pattern><pattern id="brick" width="80" height="42" patternUnits="userSpaceOnUse"><path d="M0 41H80M40 0V41" fill="none" stroke="#ddc7a4" stroke-width="2"/></pattern></defs>
+          <rect width="800" height="740" fill="#f5ecd6"/>
+          <path d="M0 0H800V180Q600 150 480 176T0 150Z" fill="#dce9d4"/>
+          <g fill="#faf9ec"><ellipse cx="117" cy="60" rx="74" ry="22"/><ellipse cx="666" cy="76" rx="87" ry="26"/></g>
+          <path d="M0 99Q360 174 800 91" fill="none" stroke="#80856b" stroke-width="3"/>
+          <g stroke="#f6f0dc" stroke-width="2"><path d="m183 126 18 30 16-25" fill="#dba479"/><path d="m253 137 19 30 16-26" fill="#7b9d67"/><path d="m327 144 18 30 17-28" fill="#e5c47c"/><path d="m401 146 18 30 17-30" fill="#91ab7b"/><path d="m478 141 18 30 17-33" fill="#dba479"/><path d="m553 132 18 29 17-35" fill="#e5c47c"/></g>
+          <path d="M0 452H800V740H0Z" fill="#e8dcc1"/><path d="M0 452H800V740H0Z" fill="url(#paving)"/>
+          <path d="M0 159H102V483H0Z" fill="#dcc2a0"/><path d="M0 159H102V483H0Z" fill="url(#brick)"/>
+          <rect x="21" y="204" width="56" height="112" rx="4" fill="#8fa594" stroke="#967e5b" stroke-width="8"/><path d="M48 206V315M22 260H77" stroke="#e8d5ad" stroke-width="5"/>
+          <rect x="110" y="177" width="453" height="337" fill="#edd9b3"/>
+          <rect x="130" y="145" width="410" height="77" rx="10" fill="#456d40" stroke="#345732" stroke-width="7"/>
+          <text x="335" y="194" text-anchor="middle" fill="#fff9e9" font-size="36" font-family="sans-serif" font-weight="700" letter-spacing="6">오미네 오리탕</text>
+          <path d="M103 230H570L591 288H84Z" fill="#eee9ce" stroke="#6e8d53" stroke-width="3"/>
+          <g fill="#739254"><path d="M103 230h62l-10 58H84Z"/><path d="M223 230h58l-3 58h-62Z"/><path d="M337 230h58l5 58h-62Z"/><path d="M451 230h58l16 58h-62Z"/></g>
+          <path d="M84 289h507v14q-14 20-30 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0-15 20-31 0Z" fill="#88a563"/>
+          <rect x="140" y="320" width="120" height="195" rx="3" fill="#7c9574" stroke="#a68760" stroke-width="8"/><rect x="152" y="333" width="95" height="117" rx="3" fill="#d3e1ce"/><path d="M200 334v116" stroke="#a68760" stroke-width="5"/><circle cx="239" cy="471" r="5" fill="#efe3be"/>
+          <rect x="290" y="320" width="245" height="116" rx="4" fill="#f8edcc" stroke="#a68760" stroke-width="9"/><path d="M412 324v106" stroke="#a68760" stroke-width="6"/><path d="M288 438h253" stroke="#a68760" stroke-width="10"/>
+          <g fill="none" stroke="#a19274" stroke-width="5" stroke-linecap="round"><path d="M320 353v45M340 353v45M333 352v14M347 353v14"/></g>
+          <rect x="587" y="151" width="213" height="355" fill="#dfc5a0"/><rect x="613" y="181" width="151" height="109" rx="4" fill="#829e88" stroke="#aa8964" stroke-width="9"/><path d="M689 183v104M617 236h143" stroke="#e8d7b6" stroke-width="5"/>
+          <path d="M575 143h225v25H575Z" fill="#8f785d"/><rect x="620" y="325" width="144" height="66" rx="8" fill="#eee4c8"/><text x="692" y="351" text-anchor="middle" font-size="19" fill="#6a7654" font-family="sans-serif">어서 오세요</text><text x="692" y="377" text-anchor="middle" font-size="17" fill="#6a7654" font-family="sans-serif">따뜻한 한 그릇</text>
+          <g stroke="#997756" stroke-width="9" stroke-linecap="round"><path d="M594 483h195M607 452h171M606 433v98M774 433v98"/></g>
+          <g fill="#b89467" stroke="#997756" stroke-width="5"><path d="m279 406 170 2 19 39H266Z"/><path d="M282 448v98h15v-98M436 448v98h15v-98"/><path d="M254 527h73v14h-73zM268 540v35M312 540v35M424 527h61v14h-61zM435 541v33M474 541v33"/></g>
+          <g fill="#dde6cc" stroke="#84956c" stroke-width="3"><ellipse cx="311" cy="416" rx="16" ry="7"/><ellipse cx="402" cy="418" rx="18" ry="8"/></g>
+          <path d="M82 454h110l-10 52H91Z" fill="#c6a173" stroke="#9f8059" stroke-width="4"/><path d="M96 475h82" stroke="#e7c99b" stroke-width="4"/>
+          <g stroke="#698751" stroke-width="5" fill="#91aa72"><path d="M55 461v-53"/><ellipse cx="39" cy="416" rx="14" ry="25" transform="rotate(-36 39 416)"/><ellipse cx="70" cy="398" rx="14" ry="24" transform="rotate(31 70 398)"/></g><path d="m25 450 61 0-9 51H35Z" fill="#c3906e"/>
+          <g fill="#a9b28a"><ellipse cx="607" cy="638" rx="30" ry="12"/><ellipse cx="169" cy="654" rx="39" ry="13"/><ellipse cx="464" cy="705" rx="46" ry="12"/></g><g fill="#f2e9d2" stroke="#cfc0a0" stroke-width="2"><path d="m378 580 90-8 21 25-92 7Z"/><path d="m102 579 71-9 13 26-77 10Z"/><path d="m562 682 78-7 20 24-83 8Z"/></g>
+          <ellipse cx="595" cy="594" rx="48" ry="15" fill="#c9b893" opacity=".5"/>
+          <image href="images/family-omi.png" x="545" y="467" width="112" height="139" preserveAspectRatio="xMidYMax meet"/>
+          <path d="M759 574v97M735 601l24-13 23 15M739 630l20-13 20 14" stroke="#718657" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div id="objects"></div>
+        <div class="street-complete" id="street-complete" hidden>우리 가족의 눈썰미, 최고!</div>
+        <div class="game-over" id="game-over" hidden><strong>하트를 모두 썼어요</strong><p>한 번 더 찾아볼까요?</p><button class="primary" id="retry" type="button">하트 3개로 다시 도전</button></div>
+      </div>
+    </div>
+    <p class="scene-caption">오리요리 거리를 상상한 놀이용 그림이에요.</p>
+    <div class="feedback"><img src="images/omi-avatar.png" width="46" height="46" alt=""><p id="feedback" role="status" aria-live="polite" aria-atomic="true">하나씩 천천히, 서로 알려주며 찾아보세요.</p></div>
+  </section>
+  <section class="collection" aria-labelledby="collection-title"><div class="collection-heading"><h2 id="collection-title">이 여섯 가지를 찾아주세요</h2><span>누르면 위치 힌트</span></div><div class="item-list" id="item-list"></div></section>
+  <div class="game-actions"><button class="primary" id="hint" type="button" disabled>어디 숨었을까? 힌트 보기</button><button class="secondary" id="restart" type="button" disabled>처음부터 다시 찾기</button></div>
+  <section class="finish-panel" id="finish-panel" hidden aria-labelledby="finish-title"><p class="eyebrow">여섯 가지, 모두 찾았어요</p><h2 id="finish-title" tabindex="-1">함께 보니 더 잘 보이죠?</h2><button id="next-scene" class="primary" type="button">다른 그림도 찾아보기</button><p>퍼즐도 함께 즐겨볼까요?</p><a class="primary" href="street-puzzle.html">둘이 맞추는 골목 퍼즐 가기</a></section>
+  <p class="footer-note">잠깐 멈춰도 괜찮아요. 이 화면을 켜둔 동안 발견은 그대로예요.<br>새로고침하거나 창을 닫으면 처음부터 시작해요.</p>
+  <a class="next-experience" href="time-travel.html">그때 그 오리거리 시간여행도 둘러보기</a>
+  <noscript><p>숨은그림찾기를 하려면 브라우저의 자바스크립트를 켜주세요.</p></noscript>
+<nav class="experience-bottom-nav" aria-label="체험 이전 화면"><a class="experience-back" href="experiences.html" aria-label="이전, 체험 목록으로 돌아가기">이전</a></nav></main>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">이 판을 다시 찾아볼까요?</h2><p>현재 그림에서 찾은 표시만 지워져요. 다른 판의 기록은 남아요.</p><button id="reset-confirm" class="primary" type="button">응, 이 판만 다시 찾을래</button><button id="reset-cancel" class="secondary" type="button">이어서 할래</button></dialog>
+<script type="module" src="hidden-street.mjs?v=lives-20261203"></script>
+<script src="omi-bot.js?v=mobile-polish-20261202"></script></body></html>

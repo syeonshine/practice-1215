@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오미 가치사슬 지도</title>
+<style>
+:root {
+  --bg: #FBF8F1;
+  --card: #FFFFFF;
+  --ink: #2E2A24;
+  --muted: #6B6255;
+  --line: #D9CFBD;
+  --green: #3F7A32;
+  --green-soft: #E6F0E1;
+  --block: #B4442C;
+  --block-soft: #F8E3DD;
+  --cost: #A66A00;
+  --cost-soft: #F8EBCF;
+  --chance: #2F6F8F;
+  --chance-soft: #DDEDF4;
+  --money: #7A4E9B;
+  --data: #3F7A32;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1C1A17; --card: #26231F; --ink: #EEE8DC; --muted: #B3A895; --line: #4A443B;
+    --green: #8CC57A; --green-soft: #2C3A27;
+    --block: #F0937D; --block-soft: #452823;
+    --cost: #E8B85C; --cost-soft: #3F3219;
+    --chance: #86C3E0; --chance-soft: #1F3540;
+    --money: #C9A3E6; --data: #8CC57A;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1C1A17; --card: #26231F; --ink: #EEE8DC; --muted: #B3A895; --line: #4A443B;
+  --green: #8CC57A; --green-soft: #2C3A27;
+  --block: #F0937D; --block-soft: #452823;
+  --cost: #E8B85C; --cost-soft: #3F3219;
+  --chance: #86C3E0; --chance-soft: #1F3540;
+  --money: #C9A3E6; --data: #8CC57A;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  line-height: 1.5; font-size: 14px;
+}
+header, footer, .legend, .counts { max-width: 1400px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 28px; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+.sub { margin: 0; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.sw { width: 26px; height: 14px; border-radius: 4px; border: 2px solid; display: inline-block; }
+.counts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.count { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.count b { font-size: 18px; }
+
+.scroll { overflow-x: auto; margin: 18px 0 0; padding: 0 16px 16px; }
+.map {
+  display: grid; grid-template-columns: 92px repeat(8, minmax(190px, 1fr));
+  gap: 10px 14px; min-width: 1700px; max-width: 1900px; margin: 0 auto;
+}
+.lane-name {
+  font-weight: 700; display: flex; flex-direction: column; align-items: flex-start; padding-top: 10px;
+  font-size: 15px;
+}
+.lane-name small { display: block; font-weight: 400; color: var(--muted); }
+.lane-name.money { color: var(--money); }
+.lane-name.data { color: var(--data); }
+.lane-name.lane-stage { color: var(--ink); }
+
+.stage {
+  background: var(--card); border: 2px solid var(--ink); border-radius: 14px;
+  padding: 12px; position: relative;
+}
+.stage:not(:nth-child(9))::after {
+  content: "→"; position: absolute; right: -15px; top: 18px; font-size: 16px; color: var(--muted);
+}
+.stage .no { font-size: 12px; color: var(--muted); font-weight: 700; }
+.stage h2 { margin: 2px 0 8px; font-size: 15px; line-height: 1.35; }
+.stage dl { margin: 0; }
+.stage dt { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+.stage dd { margin: 0; }
+
+.cell { display: flex; flex-direction: column; gap: 6px; }
+.lane-row { border-top: 2px solid; padding-top: 8px; }
+.lane-money { border-color: var(--money); }
+.lane-data { border-color: var(--data); }
+
+.item {
+  background: var(--card); border: 2px solid var(--line); border-radius: 10px;
+  padding: 7px 9px; font-size: 13px;
+}
+.item.money { border-color: var(--money); }
+.item.data { border-color: var(--data); }
+.item.dash { border-style: dashed; }
+.item .flow { font-weight: 700; }
+.line { padding: 2px 0; }
+.line.dash { border: 1.5px dashed var(--muted); border-radius: 6px; padding: 2px 6px; margin-top: 3px; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.tag { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+.tag.block { background: var(--block-soft); color: var(--block); }
+.tag.cost { background: var(--cost-soft); color: var(--cost); }
+.tag.chance { background: var(--chance-soft); color: var(--chance); }
+.item.block { box-shadow: inset 4px 0 0 var(--block); }
+.item.cost { box-shadow: inset 4px 0 0 var(--cost); }
+.item.chance { box-shadow: inset 4px 0 0 var(--chance); }
+.state { font-size: 11px; color: var(--muted); }
+
+footer { color: var(--muted); padding-bottom: 32px; }
+footer ul { padding-left: 18px; }
+code { font-size: 12px; background: var(--green-soft); padding: 0 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>오미 가치사슬 지도 — 「광주식 보양, 한 그릇」</h1>
+  <p class="sub">팀 표 <code>valuechain/chain.md</code> 3번 8단계 표를 그림 한 장으로 옮김 · 바탕 2026-11-24 수정본 (양완수 수정 반영) · 그림: 김여민</p>
+</header>
+
+<div class="legend" aria-label="범례">
+  <span><i class="sw" style="border-color:var(--ink)"></i>단계 상자 (이름 · 누가 · 무엇을)</span>
+  <span><i class="sw" style="border-color:var(--money)"></i>돈 줄 (누가 → 누구에게)</span>
+  <span><i class="sw" style="border-color:var(--data)"></i>데이터 줄 (어느 표)</span>
+  <span><i class="sw" style="border-color:var(--muted);border-style:dashed"></i>점선 = 미정 · (상상)</span>
+  <span><i class="tag block">병목</i>미정이라 다음 단계가 막히는 곳</span>
+  <span><i class="tag cost">비용</i>팀 · 기획전이 쓰거나 부담할 돈</span>
+  <span><i class="tag chance">기회</i>표에 적힌 예정 · 후보 · 아이디어</span>
+</div>
+
+<div class="counts" id="counts"></div>
+<p class="legend" style="margin-top:10px">화면이 좁으면 그림을 옆으로 밀어 7 · 8단계까지 보세요 →</p>
+
+<div class="scroll"><div class="map" id="map"></div></div>
+
+<footer>
+  <ul>
+    <li><b>표에 없는 것은 더하지 않았다.</b> 모든 글은 <code>valuechain/chain.md</code> 3번 표 · 4번 집계 · 5번 돈 목록에서 줄여 옮겼다.</li>
+    <li>병목 · 비용 · 기회 색은 표를 읽고 나눈 것이다 <b>(해석)</b>. 기준: 병목 = 사람 · 데이터 칸의 미정 (4번 집계, 7번 인사이트 1 · 3), 비용 = 표의 돈 칸 중 팀 · 기획전이 쓰는 돈, 기회 = 4번 '예정' 칸과 5번 '추천 해결방안'에 적힌 후보.</li>
+    <li>가격은 원본의 2026-11-20 확인값이다. 현재 견적이 아니다 (chain.md 3번 아래).</li>
+    <li><b>고칠 때는 <code>valuechain/chain.md</code> 표를 먼저 고치고</b>, 이 파일 아래쪽 <code>STAGES</code> 목록을 같은 내용으로 바꿔 다시 그린다.</li>
+  </ul>
+</footer>
+
+<script>
+/* ===== chain.md 3번 표에서 옮긴 내용 (고칠 때는 chain.md를 먼저 고친다) =====
+   dash: true  → 미정 · (상상) (점선)
+   tag: "block" 병목 · "cost" 비용 · "chance" 기회 (해석)                       */
+const STAGES = [
+  {
+    name: "이야기 · 손님 자료 수집",
+    who: [{ t: "안시현 (역사 · 문화) · 박준영 (네이버 리뷰) · 김여민 (커뮤니티 · 블로그 후기) · 양완수 (자연 · 공공누리 사진)" }],
+    what: [{ t: "역사 · 문화, 리뷰, 동행 후기, 자연 · 재료를 모은다" }],
+    money: [{ flow: "AI 활용", note: "파일에 있음", tag: "cost" }],
+    data: [{ t: "archive/metadata.csv · inventory/inventory-v1.csv · 박준영 · 김여민 리뷰 CSV", note: "파일에 있음" }]
+  },
+  {
+    name: "오미 · 안내 콘텐츠 제작",
+    who: [{ t: "양완수 (말투 초안) · 안시현 (공통 캐릭터 · 말투 파일) · 팀원 전체 (사이트 · 지도 제작, 최종 검수)" }],
+    what: [{ t: "캐릭터, 말투, 먹는 법 · 인원별 주문 카드, 골목 지도" }],
+    money: [{ flow: "AI 제작", note: "파일에 있음", tag: "cost" }],
+    data: [{ t: "brand/persona.md 말투 표 · brand/brand-skill.md 규칙 · 캐릭터 이미지 · 안내 문서", note: "파일에 있음 (거래용 표 아님)" }]
+  },
+  {
+    name: "상품 · 장소 · 묶음 준비",
+    who: [
+      { t: "안시현 (네 사람 상품안 취합) · 판매처: 태화오리탕 · 전라도미가 · 가치드림마켓 · 곡물제작소" },
+      { t: "미정: 가상 상품의 실제 판매자 · 제작자 · 협의 담당", dash: true }
+    ],
+    what: [
+      { t: "실제 상품 R1~R4, 가족 · 처음 · 경기 날 묶음, 선택 숙박" },
+      { t: "(상상) 세트 P1~P3 · 굿즈 G1~G6 · 예시 가격", dash: true }
+    ],
+    money: [
+      { flow: "팀 → 제작 · 재료 업체", note: "원가 미정", dash: true, tag: "cost" },
+      { flow: "고객 → 기획 상품 판매자", note: "수취 관계 미정", dash: true, tag: "block" },
+      { flow: "판매처 → 팀", note: "수수료 미정 (제휴 전, 수익으로 쓰지 않음)", dash: true }
+    ],
+    data: [
+      { t: "products · bundles · bundle_items · places · packages · package_items", note: "설계 · 예시" },
+      { t: "seller_answers", note: "실제 답 데이터 필요 (협의 완료 아님)", dash: true, tag: "block" }
+    ]
+  },
+  {
+    name: "페이지 · SNS로 알리기",
+    who: [{ t: "박준영 (시안 요청문) · 안시현 (홈페이지 제작)" }],
+    what: [
+      { t: "오미 기획전에서 가족 · 처음 · 경기 날 안내" },
+      { t: "(상상) 경기 티켓 미나리 혜택", dash: true }
+    ],
+    money: [{ flow: "지자체 · 업체", note: "협의 예정 (운영 · 광고 · 티켓 혜택 예산)", dash: true, tag: "chance" }],
+    data: [
+      { t: "products · bundles · 페이지 초안", note: "기존" },
+      { t: "유입 · SNS · 버튼 클릭을 담을 운영 표", note: "미정", dash: true, tag: "block" }
+    ]
+  },
+  {
+    name: "고객이 조건 · 묶음 선택",
+    who: [{ t: "고객 (가족 · 처음 온 여행객 · 경기 날 손님)" }],
+    what: [{ t: "인원 · 동행 · 날짜 · 시간을 고르고 효도 · 처음 · 경기 날 경로로 간다" }],
+    money: [{ flow: "수업용 무료 안내로 시험할지 결정", note: "결정 예정, 시행에 따라 기타 비용 청구", dash: true, tag: "chance" }],
+    data: [
+      { t: "bundles · design/data-tables.csv", note: "선택지 자료" },
+      { t: "고객 선택값 저장 표 · 저장 여부 · 보관 기간", note: "미정", dash: true, tag: "block" }
+    ]
+  },
+  {
+    name: "구매 · 예약",
+    who: [
+      { t: "실제 상품 판매처 4곳 · 고객 · 숙소 후보: 호텔여기어때 광주역점 · 에이치에비뉴 호텔 신안점 · 광주역 20헤르츠 등" },
+      { t: "미정: 팀 판매 여부 · 담당자 · 기획 상품 판매자", dash: true }
+    ],
+    what: [
+      { t: "외부 판매처에서 식품 구매, 골목 식사 · 숙소 고르기" },
+      { t: "(상상) 굿즈 · 기획 세트 판매", dash: true }
+    ],
+    money: [
+      { flow: "고객 → 태화오리탕", note: "반 마리 36,900원 (2026-11-20)" },
+      { flow: "고객 → 전라도미가", note: "4팩 48,900원 (2026-11-20)" },
+      { flow: "고객 → 선택 가게", note: "반 마리 40,000원 · 한 마리 60,000원" },
+      { flow: "정산 경로 · 팀 수익 · 기획 상품 수취인", note: "미정", dash: true, tag: "block" },
+      { flow: "협찬 · 소개 수수료", note: "별도 후보로 비교 (계약 전엔 매출 아님, 5번)", dash: true, tag: "chance" }
+    ],
+    data: [
+      { t: "products · packages · package_items · 공통 표", note: "가격 · 판매처 · 일정" },
+      { t: "orders", note: "설계만 · 실제 주문 데이터 필요", dash: true },
+      { t: "외부 주문 데이터를 받는 방법 · 권한 · 기록 담당", note: "미정", dash: true, tag: "block" }
+    ]
+  },
+  {
+    name: "전달 · 먹기 · 걷기 · 쉬기",
+    who: [
+      { t: "판매처 (택배, 해석) · 선택한 가게 (식사) · 고객 (사용)" },
+      { t: "미정: 배송 · 교환 창구, 카드 배포 · 현장 협의 담당", dash: true }
+    ],
+    what: [
+      { t: "택배 받기 · 현장에서 카드 · 지도 쓰기 · 산책" },
+      { t: "(상상) 평상 쉼표", dash: true }
+    ],
+    money: [
+      { flow: "고객 → 곡물제작소", note: "배송비 3,000원 · 전라도미가 무료배송 (당시 안내)" },
+      { flow: "반품비 · 팀 또는 가게 → 고객 선물 비용", note: "미정 (산책 무료 ≠ 팀 비용 0원)", dash: true, tag: "cost" }
+    ],
+    data: [
+      { t: "places · walk_times · 공통 표", note: "장소 · 경로" },
+      { t: "배송 · 수령 · 카드 사용 · 대기 · 산책 기록 표", note: "미정", dash: true, tag: "block" }
+    ]
+  },
+  {
+    name: "구매 · 사용 뒤 개선",
+    who: [{ t: "미정: 사후 문의 · 회수 · 검토 · 수정 책임자", dash: true, tag: "block" }],
+    what: [
+      { t: "쿠폰 · 적립 기획 검토, 문의 · 교환 · 판매처 답 관리" },
+      { t: "(상상) '오미 사용 뒤 한 줄 카드' · 사용후확인표", dash: true }
+    ],
+    money: [
+      { flow: "기획전 → 고객", note: "추가 구매 10% 쿠폰 (기존 기획)", tag: "cost" },
+      { flow: "100그릇당 어르신 한 그릇 · 환불 · 후기 보상", note: "부담 주체 미정", dash: true, tag: "cost" }
+    ],
+    data: [
+      { t: "orders.coupon_used · seller_answers", note: "기존 설계" },
+      { t: "적립 · 문의 · 후기 운영 표", note: "미정", dash: true, tag: "block" },
+      { t: "(상상) 사용후확인표", note: "추가 아이디어, 구현 안 함", dash: true, tag: "chance" }
+    ]
+  }
+];
+
+/* chain.md 4번 집계 그대로 */
+const COUNTS = [
+  ["미정", "13 / 32칸", "미정 포함 단계 6 / 8 (3~8단계)"],
+  ["(상상)", "5 / 32칸", "상상 포함 단계 5 / 8 (3 · 4 · 6 · 7 · 8)"],
+  ["예정", "2칸", "4단계 협의 예정 · 5단계 결정 예정"],
+  ["가장 많은 미정", "데이터 5 / 8", "4 · 5 · 6 · 7 · 8단계"]
+];
+
+const TAGNAME = { block: "병목", cost: "비용", chance: "기회" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const tagHtml = t => t ? `<div class="tags"><span class="tag ${t}">${TAGNAME[t]}</span></div>` : "";
+const lines = arr => arr.map(x => `<div class="line${x.dash ? " dash" : ""}">${esc(x.t)}${tagHtml(x.tag)}</div>`).join("");
+
+document.getElementById("counts").innerHTML = COUNTS.map(([a, b, c]) =>
+  `<div class="count">${esc(a)} <b>${esc(b)}</b><div class="state">${esc(c)}</div></div>`).join("");
+
+let html = `<div class="lane-name lane-stage">단계<small>이름 · 누가 · 무엇을</small></div>`;
+STAGES.forEach((s, i) => {
+  html += `<section class="stage" aria-label="${i + 1}단계 ${esc(s.name)}">
+    <div class="no">${i + 1}단계</div><h2>${esc(s.name)}</h2>
+    <dl><dt>누가</dt><dd>${lines(s.who)}</dd><dt>무엇을</dt><dd>${lines(s.what)}</dd></dl></section>`;
+});
+html += `<div class="lane-name money">돈 줄<small>누가 → 누구에게</small></div>`;
+STAGES.forEach(s => {
+  html += `<div class="cell lane-row lane-money">${s.money.map(m =>
+    `<div class="item money${m.dash ? " dash" : ""}${m.tag ? " " + m.tag : ""}"><div class="flow">${esc(m.flow)}</div><div class="state">${esc(m.note)}</div>${tagHtml(m.tag)}</div>`).join("")}</div>`;
+});
+html += `<div class="lane-name data">데이터 줄<small>어느 표</small></div>`;
+STAGES.forEach(s => {
+  html += `<div class="cell lane-row lane-data">${s.data.map(d =>
+    `<div class="item data${d.dash ? " dash" : ""}${d.tag ? " " + d.tag : ""}"><div class="flow">${esc(d.t)}</div><div class="state">${esc(d.note)}</div>${tagHtml(d.tag)}</div>`).join("")}</div>`;
+});
+document.getElementById("map").innerHTML = html;
+</script>
+</body>
+</html>

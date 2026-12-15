@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>줄 앞에서 정하기 | 오리탕 거리 v0</title>
+<!--
+  v0 — 가설 1 확인용 화면 (김여민/mvp/my-mvp.md 4절 "넣는다" 기능만)
+  기능 1. 골목 9곳 비교 카드 / 기능 3. 기다리는 동안 쉴 곳
+  자료: 홈페이지/place-verification.mjs · 홈페이지/map-places.js (영업시간 · 자리 · 주차, 확인 2026-11-25)
+        홈페이지/store-walking-data.mjs (걷는 경로, OpenStreetMap 보행 경로, 확인 2026-11-25)
+  시험값: ?test=1 → 고르는 데 걸린 초 표시 / ?now=2026-12-05T15:30 → 기준 시각 바꾸기
+  저장 · 전송 없음. 외부 파일 없음 (더블클릭으로 열림)
+-->
+<style>
+  :root { --bg: #FAF6EA; --ink: #2A2A22; --accent: #3D7A2E; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 14px; line-height: 1.55; word-break: keep-all;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 32px; }
+  h1, h2 { font-size: 22px; line-height: 1.35; font-weight: 700; }
+  h3, .big, button { font-size: 17px; font-weight: 700; }
+  p, li, dt, dd, small, .tag { font-size: 14px; }
+  .lead { margin-top: 6px; }
+  .section { margin-top: 28px; }
+  .section > h2 { margin-bottom: 4px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card { border: 1px solid var(--ink); border-radius: 12px; padding: 14px; background: var(--bg); display: flex; flex-direction: column; }
+  .card.mine { border: 2px solid var(--accent); }
+  .card h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .tag { border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 0 8px; font-weight: 700; white-space: nowrap; }
+  dl { display: grid; grid-template-columns: 5.5em 1fr; gap: 2px 8px; margin-top: 8px; }
+  dt { font-weight: 700; }
+  .open { color: var(--accent); font-weight: 700; }
+  .card .grow { flex: 1; }
+  button {
+    font-family: inherit; cursor: pointer; width: 100%; min-height: 48px;
+    border-radius: 10px; padding: 10px 14px; margin-top: 12px;
+    background: var(--accent); color: var(--bg); border: 2px solid var(--accent);
+  }
+  button.line { background: var(--bg); color: var(--accent); }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .here { min-height: 48px; margin-top: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--accent); }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .pick button { margin-top: 0; }
+  .note { margin-top: 8px; }
+  .now { margin-top: 10px; border-left: 4px solid var(--accent); padding-left: 10px; }
+  .result { margin-top: 16px; }
+  footer { margin-top: 36px; border-top: 1px solid var(--ink); padding-top: 12px; }
+  footer p + p { margin-top: 4px; }
+  .test { margin-top: 20px; border: 2px dashed var(--ink); border-radius: 10px; padding: 10px; }
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"></main>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 자료 (팀 저장소 파일에서 옮김, 확인 2026-11-25) ---------- */
+  var CHECKED = '2026-11-25';
+  var FIRST_MON = function (d) { return d.getDay() === 1 && d.getDate() <= 7; };
+  var FOURTH_SUN = function (d) { return d.getDay() === 0 && d.getDate() >= 22 && d.getDate() <= 28; };
+  var WEEKEND = function (d) { return d.getDay() === 0 || d.getDay() === 6; };
+
+  // place-verification.mjs · map-places.js
+  var STORES = [
+    { key: 'youngmi', name: '영미오리탕', open: '11:00', close: '21:00', lastOrder: '20:00',
+      breaks: [{ when: WEEKEND, start: '15:00', end: '17:00' }], breakText: '주말 15:00–17:00',
+      closedOn: [FIRST_MON], closedText: '매월 첫째 월요일', seat: null, parking: '주차 가능' },
+    { key: 'taehwa', name: '태화오리탕', open: '11:00', weekendOpen: '10:30', close: '22:00', lastOrder: '21:00',
+      breaks: [{ when: WEEKEND, start: '15:30', end: '16:30' }], breakText: '주말 15:30–16:30',
+      closedOn: [FIRST_MON], closedText: '매월 첫째 월요일', seat: null, parking: '주차' },
+    { key: 'youngyang', name: '영양오리탕', open: '11:00', close: '22:00', lastOrder: null,
+      breaks: [], breakText: null, closedOn: [], closedText: '별도 휴무는 매장 문의', seat: null, parking: '주차' },
+    { key: 'pungnyeon', name: '풍년오리탕', open: '11:00', close: '21:00', lastOrder: '20:30',
+      breaks: [], breakText: null, closedOn: [FIRST_MON], closedText: '매월 첫째 월요일',
+      seat: '입식 (신발을 벗지 않아요)', parking: '주차' },
+    { key: 'youngil', name: '영일오리탕', open: '10:00', close: '21:00', lastOrder: '20:30',
+      breaks: [], breakText: null, closedOn: [FIRST_MON], closedText: '매월 첫째 월요일', seat: null, parking: '전용주차장' },
+    { key: 'jangseong', name: '장성오리탕', special: '휴무 안내 · 재개일은 매장 문의',
+      breaks: [], breakText: null, closedText: '당분간 개인 사정으로 휴무 안내', seat: null, parking: '주차' },
+    { key: 'hyundae', name: '현대오리탕', open: '11:00', close: '21:00', lastOrder: null,
+      breaks: [{ when: function () { return true; }, start: '14:00', end: '17:00' }], breakText: '매일 14:00–17:00',
+      closedOn: [FIRST_MON, FOURTH_SUN], closedText: '매월 첫째 월요일 · 넷째 일요일', seat: null, parking: null },
+    { key: 'younggwang', name: '영광오리탕', open: '09:00', close: '22:00', lastOrder: null,
+      breaks: [], breakText: null, closedOn: [], closedText: '연중무휴 안내', seat: null, parking: null },
+    { key: 'bomi', name: '보미약오리탕', special: '영업시간은 매장 문의',
+      breaks: [], breakText: null, closedText: '매장 문의', seat: null, parking: null }
+  ];
+
+  // map-places.js · place-verification.mjs (카페 영업시간), store-walking-data.mjs (걷는 분 = 경로 초를 분으로 올림)
+  var RESTS = [
+    { key: 'cafe-orimu', name: '오리무중', kind: '카페',
+      hours: function (d) { return FIRST_MON(d) ? null : ['11:00', '21:00']; } },
+    { key: 'cafe-yudong', name: '카페유동', kind: '카페',
+      hours: function (d) { var w = d.getDay(); return w === 0 ? null : (w === 6 ? ['08:30', '17:00'] : ['08:30', '19:30']); } },
+    { key: 'cafe-happy', name: '행복커피', kind: '카페',
+      hours: function (d) { var w = d.getDay(); return w === 0 ? null : (w === 6 ? ['08:00', '15:00'] : ['08:00', '18:00']); } },
+    { key: 'trail', name: '푸른길 (계림동)', kind: '야외 산책길', hours: 'outdoor' }
+  ];
+  var WALK = {"youngmi":{"cafe-orimu":1,"cafe-yudong":4,"cafe-happy":7,"trail":19},"taehwa":{"cafe-orimu":2,"cafe-yudong":4,"cafe-happy":7,"trail":20},"youngyang":{"cafe-orimu":2,"cafe-yudong":4,"cafe-happy":7,"trail":19},"pungnyeon":{"cafe-orimu":1,"cafe-yudong":4,"cafe-happy":7,"trail":19},"youngil":{"cafe-orimu":1,"cafe-yudong":4,"cafe-happy":7,"trail":18},"jangseong":{"cafe-orimu":1,"cafe-yudong":3,"cafe-happy":6,"trail":18},"hyundae":{"cafe-orimu":3,"cafe-yudong":3,"cafe-happy":7,"trail":20},"younggwang":{"cafe-orimu":3,"cafe-yudong":6,"cafe-happy":9,"trail":17},"bomi":{"cafe-orimu":4,"cafe-yudong":2,"cafe-happy":5,"trail":20}};
+
+  /* ---------- 시험값 ---------- */
+  var params = new URLSearchParams(location.search);
+  var TEST = params.get('test') === '1';
+  var NOW_PARAM = params.get('now');
+  function now() {
+    if (NOW_PARAM) { var d = new Date(NOW_PARAM); if (!isNaN(d)) return d; }
+    return new Date();
+  }
+  var timerStart = null;
+
+  /* ---------- 계산 ---------- */
+  function mins(hhmm) { var p = hhmm.split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function nowMins(d) { return d.getHours() * 60 + d.getMinutes(); }
+  var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  function fmtNow(d) {
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DAYS[d.getDay()] + ') ' +
+      String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function storeStatus(s, d) {
+    if (s.special) return { open: false, text: s.special };
+    if (s.closedOn.some(function (f) { return f(d); })) return { open: false, text: '오늘 휴무 (' + s.closedText + ')' };
+    var t = nowMins(d);
+    var openAt = (s.weekendOpen && WEEKEND(d)) ? s.weekendOpen : s.open;
+    if (t < mins(openAt)) return { open: false, text: '문 닫음 · ' + openAt + '에 열어요' };
+    if (t >= mins(s.close)) return { open: false, text: '문 닫음 · 오늘 영업 끝' };
+    for (var i = 0; i < s.breaks.length; i++) {
+      var b = s.breaks[i];
+      if (b.when(d) && t >= mins(b.start) && t < mins(b.end)) return { open: false, text: '쉬는 시간 · ' + b.end + '에 다시 열어요' };
+    }
+    if (s.lastOrder && t >= mins(s.lastOrder)) return { open: false, text: '주문 마감 지남 · ' + s.close + ' 문 닫음' };
+    return { open: true, text: '영업 중 · ' + s.close + '까지' + (s.lastOrder ? ' (주문 마감 ' + s.lastOrder + ')' : '') };
+  }
+
+  function restStatus(r, d) {
+    if (r.hours === 'outdoor') return { open: true, text: '야외 산책길', close: '닫는 시간 자료 없음' };
+    var h = r.hours(d);
+    if (!h) return { open: false, text: '오늘 휴무', close: '오늘 휴무' };
+    var t = nowMins(d);
+    if (t < mins(h[0])) return { open: false, text: '문 닫음 · ' + h[0] + '에 열어요', close: '오늘 ' + h[1] + ' 닫음' };
+    if (t >= mins(h[1])) return { open: false, text: '문 닫음 · 오늘 영업 끝', close: '오늘 ' + h[1] + ' 닫음' };
+    return { open: true, text: '지금 열었어요', close: '오늘 ' + h[1] + ' 닫음' };
+  }
+
+  function byKey(list, key) { for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i]; return null; }
+
+  /* ---------- 화면 조각 ---------- */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function storeCard(s, d, mineKey, withButton) {
+    var st = storeStatus(s, d);
+    var mine = s.key === mineKey;
+    return '<article class="card' + (mine ? ' mine' : '') + '">' +
+      '<h3><span>' + esc(s.name) + '</span>' + (mine ? '<span class="tag">가려던 집</span>' : '') + '</h3>' +
+      '<dl class="grow">' +
+        '<dt>지금</dt><dd class="' + (st.open ? 'open' : '') + '">' + esc(st.text) + '</dd>' +
+        '<dt>쉬는 시간</dt><dd>' + esc(s.breakText || (s.special ? '매장 문의' : '없음 (공개 시간표 기준)')) + '</dd>' +
+        '<dt>쉬는 날</dt><dd>' + esc(s.closedText) + '</dd>' +
+        '<dt>자리</dt><dd>' + esc(s.seat || '확인 전') + '</dd>' +
+        '<dt>주차</dt><dd>' + esc(s.parking || '확인 전') + '</dd>' +
+        '<dt>확인한 날</dt><dd>' + CHECKED + '</dd>' +
+      '</dl>' +
+      (withButton ? (mine
+        ? '<p class="here">지금 줄이 긴 집이에요</p>'
+        : '<button type="button" class="line" data-go="#/move/' + mineKey + '/' + s.key + '">이 집으로 옮길게요</button>') : '') +
+    '</article>';
+  }
+
+  function restCard(r, d, fromKey, withButton) {
+    var st = restStatus(r, d);
+    return '<article class="card">' +
+      '<h3><span>' + esc(r.name) + '</span></h3>' +
+      '<dl class="grow">' +
+        '<dt>걸어서</dt><dd>약 ' + WALK[fromKey][r.key] + '분 (' + esc(byKey(STORES, fromKey).name) + '에서)</dd>' +
+        '<dt>지금</dt><dd class="' + (st.open ? 'open' : '') + '">' + esc(st.text) + '</dd>' +
+        '<dt>닫는 시간</dt><dd>' + esc(st.close) + '</dd>' +
+        '<dt>종류</dt><dd>' + esc(r.kind) + '</dd>' +
+        '<dt>확인한 날</dt><dd>' + CHECKED + '</dd>' +
+      '</dl>' +
+      (withButton ? '<button type="button" class="line" data-go="#/wait/' + fromKey + '/' + r.key + '">여기서 쉬며 기다릴게요</button>' : '') +
+    '</article>';
+  }
+
+  function footer() {
+    return '<footer>' +
+      '<p>공개 시간표 기준이에요. 임시휴무 · 변동은 매장에 물어봐 주세요. "확인 전"은 아직 확인하지 못한 정보예요.</p>' +
+      '<p>수업용 기획안이며, 소개한 가게 · 판매처와 제휴하지 않았습니다.</p>' +
+    '</footer>';
+  }
+
+  function testBox() {
+    if (!TEST || timerStart === null) return '';
+    var sec = Math.round((Date.now() - timerStart) / 100) / 10;
+    return '<div class="test"><p><strong>시험 모드</strong> · 고르는 데 걸린 시간 ' + sec + '초 (비교 화면이 뜬 때부터)</p></div>';
+  }
+
+  /* ---------- 화면 ---------- */
+  function viewStart() {
+    timerStart = null;
+    return '<h1>줄이 길 때, 30초 안에 정해요</h1>' +
+      '<p class="lead">부모님과 오리탕 거리에 왔는데 가려던 집 줄이 길다면, 옆집과 쉴 곳을 한 화면에서 보고 정해요.</p>' +
+      '<section class="section"><h2>가려던 집이 어디예요?</h2>' +
+      '<div class="pick">' + STORES.map(function (s) {
+        return '<button type="button" data-go="#/compare/' + s.key + '">' + esc(s.name) + '</button>';
+      }).join('') + '</div></section>' + footer();
+  }
+
+  function viewCompare(key) {
+    var mine = byKey(STORES, key); if (!mine) return viewStart();
+    var d = now();
+    timerStart = Date.now();
+    var rests = RESTS.slice().sort(function (a, b) { return WALK[key][a.key] - WALK[key][b.key]; });
+    return '<h1>' + esc(mine.name) + ' 줄이 길어요</h1>' +
+      '<p class="now">기준 시각 ' + fmtNow(d) + '</p>' +
+      '<section class="section"><h2>옆집으로 옮길까요?</h2>' +
+      '<p>골목 9곳을 같은 크기로 보여 줘요. 순서는 순위가 아니에요.</p>' +
+      '<div class="grid">' + STORES.map(function (s) { return storeCard(s, d, key, true); }).join('') + '</div></section>' +
+      '<section class="section"><h2>기다리는 동안 쉴 곳</h2>' +
+      '<p>' + esc(mine.name) + '에서 걸어서 가까운 순이에요.</p>' +
+      '<div class="grid">' + rests.map(function (r) { return restCard(r, d, key, true); }).join('') + '</div>' +
+      '<button type="button" data-go="#/wait/' + key + '/line">줄에 서서 기다릴게요</button></section>' +
+      '<button type="button" class="line" data-go="#/start">가려던 집 다시 고르기</button>' + footer();
+  }
+
+  function viewWait(key, restKey) {
+    var mine = byKey(STORES, key); if (!mine) return viewStart();
+    var d = now();
+    var rest = byKey(RESTS, restKey);
+    var body = rest
+      ? '<h1>' + esc(rest.name) + '에서 쉬며 기다려요</h1><p class="lead">' + esc(mine.name) + ' 줄은 그대로 두고, 부모님과 가까운 곳에서 쉬어요.</p>' +
+        '<div class="result grid">' + restCard(rest, d, key, false) + '</div>'
+      : '<h1>' + esc(mine.name) + ' 줄에서 기다려요</h1><p class="lead">줄에 서서 기다리기로 했어요.</p>' +
+        '<div class="result grid">' + storeCard(mine, d, key, false) + '</div>';
+    return body + testBox() +
+      '<button type="button" data-go="#/start">처음으로</button>' +
+      '<button type="button" class="line" data-go="#/compare/' + key + '">비교 화면으로 돌아가기</button>' + footer();
+  }
+
+  function viewMove(fromKey, toKey) {
+    var from = byKey(STORES, fromKey), to = byKey(STORES, toKey);
+    if (!from || !to) return viewStart();
+    var d = now();
+    return '<h1>' + esc(to.name) + '(으)로 옮겨요</h1>' +
+      '<p class="lead">' + esc(from.name) + ' 줄 대신 ' + esc(to.name) + '에 가기로 했어요. 가기 전에 지금 상태를 한 번 더 봐 주세요.</p>' +
+      '<div class="result grid">' + storeCard(to, d, null, false) + '</div>' + testBox() +
+      '<button type="button" data-go="#/start">처음으로</button>' +
+      '<button type="button" class="line" data-go="#/compare/' + fromKey + '">비교 화면으로 돌아가기</button>' + footer();
+  }
+
+  /* ---------- 길 (주소 # 사용 → 휴대폰 뒤로 가기 됨) ---------- */
+  var app = document.getElementById('app');
+  function render() {
+    var p = (location.hash || '#/start').replace(/^#\//, '').split('/');
+    var html;
+    if (p[0] === 'compare') html = viewCompare(p[1]);
+    else if (p[0] === 'wait') html = viewWait(p[1], p[2]);
+    else if (p[0] === 'move') html = viewMove(p[1], p[2]);
+    else html = viewStart();
+    app.innerHTML = html;
+    window.scrollTo(0, 0);
+    var h = app.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (!b) return;
+    var target = b.getAttribute('data-go');
+    if (location.hash === target) render(); else location.hash = target;
+  });
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>

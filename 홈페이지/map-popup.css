@@ -1,0 +1,31 @@
+/* Compact visiting information; preserve the existing map and Omi artwork. */
+.map-pop{box-sizing:border-box;overflow-wrap:anywhere;scrollbar-gutter:stable}
+.map-pop .pop-quick{margin:12px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.map-pop .pop-quick .pop-btn:only-child{grid-column:1/-1}
+.map-pop .pop-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;text-align:center;line-height:1.5}
+.map-pop .pop-x{position:sticky;float:right;z-index:1;width:44px;height:44px;top:0;right:0;margin:-10px -10px 0 0;color:#526348;background:#fff;border-radius:14px}
+.map-pop .pop-essentials{margin:12px 0;padding:10px 0;border-block:1px dashed var(--line)}
+.map-pop .pop-essentials li{grid-template-columns:70px minmax(0,1fr);line-height:1.65;padding:5px 0}
+.map-pop .pop-note{color:#655f51;line-height:1.65}
+.map-pop .pop-more{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+.map-pop .pop-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:800;color:var(--green-dark);gap:8px}
+.map-pop .pop-more>summary::before{content:"+";font-size:20px}
+.map-pop .pop-more[open]>summary::before{content:"−"}
+.map-pop .pop-more>summary:focus-visible,.map-pop a:focus-visible,.map-pop button:focus-visible{outline:3px solid #315d2a;outline-offset:2px}
+@media(max-width:760px){.map-pop{width:calc(100% - 20px)}.map-pop .pop-quick{gap:8px}.map-pop .pop-btn{padding:8px 10px}}
+.map-parking-shortcuts{padding:16px 18px;background:#edf3f9;border-block:1px solid #d3dfeb;color:#294962}
+.map-parking-shortcuts p{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:16px}
+.parking-symbol{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#2b5d86;color:white;font-weight:900}
+.parking-help{font-size:14px;color:#526979}
+.parking-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.parking-buttons button{font:inherit;font-size:15px;font-weight:750;min-height:44px;padding:9px 15px;border:1px solid #b4c8da;border-radius:12px;background:white;color:#254f71;cursor:pointer}
+.parking-buttons button:hover{background:#dceaf6}
+.map-parking-shortcuts small{display:block;margin-top:10px;font-size:14px;line-height:1.6;color:#526979}
+.parking-buttons button:focus-visible,.m-parking-pin:focus-visible{outline:3px solid #2b5d86;outline-offset:3px}
+.parking-pin-dot{fill:#2b5d86;stroke:white;stroke-width:3}
+.parking-pin-p{fill:white;font-size:19px;font-weight:900;pointer-events:none}
+.parking-pin-label{fill:white;stroke:#2b5d86;stroke-width:1.5}
+.parking-pin-name{fill:#254f71;font-size:15px;font-weight:800;pointer-events:none}
+.m-parking-pin:hover .parking-pin-dot,.m-parking-pin.m-sel .parking-pin-dot{fill:#163e60}
+.m-parking-pin.m-sel .parking-pin-label{stroke:#f0a24a;stroke-width:3}
+@media(max-width:480px){.map-parking-shortcuts{padding:14px 12px}.parking-buttons{display:grid;grid-template-columns:1fr;width:100%}.parking-help{width:100%;margin-left:34px}}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밸류체인 지도 — 광주식 보양, 한 그릇</title>
+<style>
+:root{
+  --bg:#f6f3ee; --card:#ffffff; --ink:#1f2328; --sub:#5b6470; --line:#d9d3c8;
+  --team:#2f6f4f; --team-bg:#e7f1ea; --cust:#a3521f; --cust-bg:#f8ebe0;
+  --ok:#2f7d4f; --ok-bg:#e3f2e8; --plan:#a36a00; --plan-bg:#fdf0d4;
+  --tbd:#b3261e; --tbd-bg:#fbe4e2; --imag:#6b4fa8; --imag-bg:#ece6f7;
+  --arrow:#8a8172;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181b; --card:#1f2226; --ink:#e8e6e3; --sub:#a3a9b1; --line:#353a40;
+    --team:#7cc79c; --team-bg:#1d2e24; --cust:#e9a36f; --cust-bg:#33241a;
+    --ok:#7cc79c; --ok-bg:#1d2e24; --plan:#f0c060; --plan-bg:#352b14;
+    --tbd:#f08a80; --tbd-bg:#3a1f1d; --imag:#b9a3ec; --imag-bg:#2a2340; --arrow:#7d7668;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181b; --card:#1f2226; --ink:#e8e6e3; --sub:#a3a9b1; --line:#353a40;
+  --team:#7cc79c; --team-bg:#1d2e24; --cust:#e9a36f; --cust-bg:#33241a;
+  --ok:#7cc79c; --ok-bg:#1d2e24; --plan:#f0c060; --plan-bg:#352b14;
+  --tbd:#f08a80; --tbd-bg:#3a1f1d; --imag:#b9a3ec; --imag-bg:#2a2340; --arrow:#7d7668;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.45}
+html,body{height:100%;overflow:hidden}
+.viewport{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+.wrap{width:1600px;height:900px;flex:none;padding:30px 40px 18px;display:flex;flex-direction:column;transform-origin:center center}
+.lane{flex:1;display:flex;flex-direction:column}
+.lane .row{flex:1}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+h1{margin:0;font-size:30px;letter-spacing:-.5px}
+h1 small{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:6px;letter-spacing:0}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-weight:600;font-size:12.5px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--ok-bg)} .plan{color:var(--plan);background:var(--plan-bg)}
+.tbd{color:var(--tbd);background:var(--tbd-bg)} .imag{color:var(--imag);background:var(--imag-bg)}
+.lane{position:relative;border-radius:18px;padding:16px 18px 18px;margin-bottom:0}
+.lane.team{background:var(--team-bg)} .lane.cust{background:var(--cust-bg)}
+.lane-title{font-weight:700;font-size:15px;margin:0 0 12px 4px}
+.team .lane-title{color:var(--team)} .cust .lane-title{color:var(--cust)}
+.row{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;align-items:stretch}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--arrow);font-size:26px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex:none}
+.team .num{background:var(--team)} .cust .num{background:var(--cust)}
+:root[data-theme="dark"] .num{color:#16181b}
+.ctitle{display:flex;gap:9px;align-items:center;font-weight:700;font-size:18px}
+.status{display:flex;gap:5px;flex-wrap:wrap}
+.status .chip{font-size:11.5px;padding:2px 7px}
+.f{font-size:14.5px}
+.f b{display:inline-block;min-width:44px;color:var(--sub);font-weight:700}
+.f .m{color:var(--tbd);font-weight:600}
+.f .p{color:var(--plan);font-weight:600}
+.f .i{color:var(--imag);font-weight:600}
+code{font-family:Consolas,"D2Coding",monospace;font-size:12px;background:var(--bg);padding:0 4px;border-radius:4px}
+.turn{display:flex;justify-content:flex-end;padding:4px 0;margin-right:calc(12.5% - 30px)}
+.turn span{color:var(--arrow);font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.turn span::after{content:"⤵";font-size:26px}
+.src{margin:10px 0 0;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="viewport">
+<div class="wrap" id="stage">
+<header>
+  <h1>밸류체인 지도 — 「광주식 보양, 한 그릇」
+    <small>AX 크리에이티브 6팀 · 처음부터 구매·사용 뒤까지 8단계 · 팀 합본 <code>valuechain/chain.md</code> 기준</small></h1>
+  <div class="legend">
+    <span class="chip ok">● 정해짐·파일에 있음</span>
+    <span class="chip plan">● 예정 (방향만 정함)</span>
+    <span class="chip tbd">● 미정</span>
+    <span class="chip imag">● (상상) 포함</span>
+  </div>
+</header>
+
+<section class="lane team">
+  <p class="lane-title">팀이 준비하고 알리는 쪽 (1~4)</p>
+  <div class="row">
+    <div class="card">
+      <div class="ctitle"><span class="num">1</span>이야기·손님 자료 수집</div>
+      <div class="status"><span class="chip ok">일</span><span class="chip ok">사람</span><span class="chip ok">돈</span><span class="chip ok">데이터</span></div>
+      <div class="f"><b>누가</b>안시현(역사·문화) · 박준영(네이버 리뷰) · 김여민(커뮤니티 후기) · 양완수(자연·사진)</div>
+      <div class="f"><b>돈</b>AI 활용</div>
+      <div class="f"><b>데이터</b><code>archive/metadata.csv</code> <code>inventory-v1.csv</code> 리뷰 CSV</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="ctitle"><span class="num">2</span>오미·안내 콘텐츠 제작</div>
+      <div class="status"><span class="chip ok">일</span><span class="chip ok">사람</span><span class="chip ok">돈</span><span class="chip ok">데이터</span></div>
+      <div class="f"><b>누가</b>팀원 전체 — 사이트 및 지도 제작, 최종 검수 (말투 초안 양완수 · 캐릭터 파일 안시현)</div>
+      <div class="f"><b>돈</b>AI 제작</div>
+      <div class="f"><b>데이터</b><code>brand/persona.md</code> <code>brand-skill.md</code> 캐릭터 이미지</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="ctitle"><span class="num">3</span>상품·장소·묶음 준비</div>
+      <div class="status"><span class="chip imag">일 (상상)</span><span class="chip tbd">사람</span><span class="chip tbd">돈</span><span class="chip ok">데이터</span></div>
+      <div class="f"><b>누가</b>안시현(상품안 취합) · 판매처 4곳(태화오리탕·전라도미가·가치드림마켓·곡물제작소) · <span class="m">가상 상품 판매자 미정</span></div>
+      <div class="f"><b>돈</b><span class="m">미정</span> — 제작 원가 · 기획 상품 수취인 · 판매처 수수료</div>
+      <div class="f"><b>데이터</b><code>products</code> <code>bundles</code> <code>places</code> <code>packages</code> 등 (설계·예시) · <span class="i">세트 P1~P3 · 굿즈 G1~G6 (상상)</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="ctitle"><span class="num">4</span>페이지·SNS로 알리기</div>
+      <div class="status"><span class="chip imag">일 (상상)</span><span class="chip ok">사람</span><span class="chip plan">돈</span><span class="chip tbd">데이터</span></div>
+      <div class="f"><b>누가</b>박준영(시안 요청문) · 안시현(홈페이지 제작)</div>
+      <div class="f"><b>돈</b><span class="p">지자체, 업체 협의 예정</span></div>
+      <div class="f"><b>데이터</b><code>products</code> <code>bundles</code> 페이지 초안 · <span class="m">유입·클릭 기록 표 미정</span> · <span class="i">경기 날 미나리 혜택 (상상)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="turn"><span>손님에게 닿으면</span></div>
+
+<section class="lane cust">
+  <p class="lane-title">고객이 고르고 사고 쓰는 쪽 (5~8)</p>
+  <div class="row">
+    <div class="card">
+      <div class="ctitle"><span class="num">5</span>고객이 조건·묶음 선택</div>
+      <div class="status"><span class="chip ok">일</span><span class="chip ok">사람</span><span class="chip plan">돈</span><span class="chip tbd">데이터</span></div>
+      <div class="f"><b>누가</b>고객 (인원·동행·날짜·시간 → 효도·처음·경기 날 경로)</div>
+      <div class="f"><b>돈</b><span class="p">수업용 무료 안내로 시험할지 결정하고, 시행에 따라 기타 비용 청구</span></div>
+      <div class="f"><b>데이터</b><code>bundles</code> <code>design/data-tables.csv</code> · <span class="m">선택값 저장 방식 미정</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="ctitle"><span class="num">6</span>구매·예약</div>
+      <div class="status"><span class="chip imag">일 (상상)</span><span class="chip tbd">사람</span><span class="chip tbd">돈</span><span class="chip tbd">데이터</span></div>
+      <div class="f"><b>누가</b>고객 · 판매처 4곳 · 숙소 후보(호텔여기어때 광주역점 등) · <span class="m">팀 판매 여부 미정</span></div>
+      <div class="f"><b>돈</b>고객 → 태화오리탕 반 마리 36,900원 · 전라도미가 4팩 48,900원 · 골목 가게 반 마리 40,000원 / 한 마리 60,000원 (2026-11-20 값) · <span class="m">정산·팀 수익 미정</span></div>
+      <div class="f"><b>데이터</b><code>products</code> <code>packages</code> · <code>orders</code> 설계만 · <span class="m">주문 데이터 받는 방법 미정</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="ctitle"><span class="num">7</span>전달·먹기·걷기·쉬기</div>
+      <div class="status"><span class="chip imag">일 (상상)</span><span class="chip tbd">사람</span><span class="chip tbd">돈</span><span class="chip tbd">데이터</span></div>
+      <div class="f"><b>누가</b>판매처(택배, 해석) · 고른 가게 · 고객 · <span class="m">카드 배포·현장 협의 담당 미정</span></div>
+      <div class="f"><b>돈</b>고객 → 곡물제작소 배송비 3,000원 · <span class="m">반품비·선물 비용 미정</span></div>
+      <div class="f"><b>데이터</b><code>places</code> <code>walk_times</code> · <span class="m">이용 기록 표 미정</span> · <span class="i">평상 쉼표 (상상)</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="ctitle"><span class="num">8</span>구매·사용 뒤 개선</div>
+      <div class="status"><span class="chip imag">일 (상상)</span><span class="chip tbd">사람</span><span class="chip tbd">돈</span><span class="chip tbd">데이터</span></div>
+      <div class="f"><b>누가</b><span class="m">사후 문의·검토 책임자 미정</span></div>
+      <div class="f"><b>돈</b>기획전 → 고객 추가 구매 10% 쿠폰 (기존 기획) · <span class="m">예산·부담 주체 미정</span></div>
+      <div class="f"><b>데이터</b><code>orders.coupon_used</code> <code>seller_answers</code> (설계) · <span class="m">실제 데이터 미정</span></div>
+    </div>
+  </div>
+</section>
+
+<p class="src">출처: 팀 GitHub <code>starlike2you/AXC_team6</code> · <code>valuechain/chain.md</code> (커밋 98a8c4f, 2026-11-24 확인). 칸 내용은 원문을 줄여 옮겼습니다.</p>
+</div>
+</div>
+<script>
+(function(){
+  var st = document.getElementById("stage");
+  function fit(){ var k = Math.min(window.innerWidth/1600, window.innerHeight/900); st.style.transform = "scale(" + k + ")"; }
+  window.addEventListener("resize", fit); fit();
+})();
+</script>
+</body>
+</html>

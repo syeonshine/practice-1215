@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+body{margin:0;background:#fcfcfb;font-family:"Malgun Gothic",sans-serif;color:#0b0b0b}
+#cap{width:1500px;padding:30px 36px;box-sizing:border-box}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:18px;margin:22px 0 10px}
+.sub{font-size:13px;color:#52514e;margin:0;line-height:1.6}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.card{background:#fff;border:1px solid #e1e0d9;border-radius:14px;padding:14px 16px}
+.card .rk{display:inline-block;background:#534AB7;color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;font-size:15px}
+.card h3{font-size:18px;margin:8px 0 2px}
+.card .todo{font-size:13px;color:#0F6E56;font-weight:700;margin-bottom:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:12px;border-radius:12px;padding:2px 9px;border:1px solid #d3d1c7;color:#b4b2a9}
+.chip.on{background:#2C2C2A;color:#fff;border-color:#2C2C2A}
+.bars{font-size:12px}
+.bar{display:grid;grid-template-columns:52px 1fr 70px;align-items:center;gap:6px;margin:3px 0}
+.bar .tr{background:#F1EFE8;border-radius:4px;height:14px;position:relative}
+.bar .fl{height:14px;border-radius:4px}
+.sol{font-size:12px;margin-top:6px}
+table.hm{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed}
+.hm th{font-size:14px;background:#2C2C2A;color:#fff;border-radius:8px;padding:8px}
+.hm th.me{background:#185FA5}
+.hm th.l{background:transparent;color:#52514e;text-align:left;font-size:12.5px}
+.hm td{background:#fff;border:1px solid #e1e0d9;border-radius:8px;height:62px;text-align:center;vertical-align:middle;font-size:12px;position:relative}
+.hm td.k{text-align:left;padding:6px 10px;font-size:13px;line-height:1.4;word-break:keep-all}
+.hm td.k b{display:block;font-size:13.5px}
+.hm td.k small{color:#0F6E56}
+.hm td.empty{background:#FAFAF8;color:#c9c7bd}
+.dot{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700}
+.val{display:block;font-size:11.5px;color:#444441;margin-top:2px}
+.p{display:inline-block;border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px}
+.hi{background:#EAF3DE;color:#27500A}.md{background:#FAEEDA;color:#633806}
+.legend{display:flex;gap:18px;align-items:center;font-size:12px;color:#52514e;margin:4px 0 6px;flex-wrap:wrap}
+.legend span.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mc{background:#fff;border:1px solid #e1e0d9;border-radius:12px;overflow:hidden;font-size:12.5px}
+.mc .hd{background:#2C2C2A;color:#fff;padding:8px 12px;font-weight:700}
+.mc .hd.me{background:#185FA5}
+.mc .hd small{display:block;font-weight:400;color:#D3D1C7;font-size:11.5px}
+.mc ol{margin:8px 0 6px;padding-left:22px;line-height:1.6;word-break:keep-all}
+.mc .low{margin:0 12px 10px;background:#FCEBEB;color:#791F1F;border-radius:6px;padding:5px 8px;font-size:12px;word-break:keep-all}
+.na{color:#993556;font-weight:700}
+.foot{font-size:11.5px;color:#5F5E5A;margin-top:14px;line-height:1.6}
+</style></head><body><div id="cap">
+<h1>팀 고객 여정 4개 — 우리가 풀 수 있는 불편</h1>
+<p class="sub">가게 운영 · 맛 · 시설 · 가격(해결 가능성 '낮음')은 뺌 · 팀원마다 자기 리뷰 csv로 셈, 건수는 더하지 않음 · 팀 저장소 main 조회일 2026-11-25 · 정리 박준영 (팀 확인 전)</p>
+
+<h2>통합 Top 3 — 몇 명에게 나왔나 → 강도 → 해결 가능성 순</h2>
+<div class="top3">
+<div class="card"><span class="rk">1</span> <span class="p md">해결 중간</span>
+<h3>대기 · 웨이팅</h3><div class="todo">→ 덜 붐비는 시간 · 붐비면 옆집 안내 (오미 지도 · 텐트)</div>
+<div class="chips"><span class="chip on">김여민</span><span class="chip on">박준영</span><span class="chip on">안시현</span><span class="chip on">양완수</span> <b style="font-size:12px;align-self:center">4명</b></div>
+<div class="bars">
+<div class="bar"><span>김여민</span><div class="tr"><div class="fl" style="width:100%;background:#EF9F27"></div></div><span>21건 · 3.15</span></div>
+<div class="bar"><span>박준영</span><div class="tr"><div class="fl" style="width:24%;background:#A32D2D"></div></div><span>5건 · 1.20</span></div>
+<div class="bar"><span>안시현</span><div class="tr"><div class="fl" style="width:14%;background:#97C459"></div></div><span>3건 · 4.00*</span></div>
+<div class="bar"><span>양완수</span><div class="tr"><div class="fl" style="width:95%;background:#EF9F27"></div></div><span>20건 · 3.48</span></div>
+</div></div>
+<div class="card"><span class="rk">2</span> <span class="p hi">해결 높음</span>
+<h3>브레이크 · 마감 안내 부족</h3><div class="todo">→ 가게별 영업시간 · 브레이크 한 장 정리</div>
+<div class="chips"><span class="chip on">김여민</span><span class="chip on">박준영</span><span class="chip">안시현</span><span class="chip">양완수</span> <b style="font-size:12px;align-self:center">2명</b></div>
+<div class="bars">
+<div class="bar"><span>김여민</span><div class="tr"><div class="fl" style="width:52%;background:#E24B4A"></div></div><span>11건 · 2.50</span></div>
+<div class="bar"><span>박준영</span><div class="tr"><div class="fl" style="width:14%;background:#A32D2D"></div></div><span>3건 · 1.75</span></div>
+</div></div>
+<div class="card"><span class="rk">3</span> <span class="p md">해결 중간</span>
+<h3>좌식 · 신발 벗는 자리</h3><div class="todo">→ 오미 지도에 입식 / 좌식 표시</div>
+<div class="chips"><span class="chip">김여민</span><span class="chip on">박준영</span><span class="chip on">안시현</span><span class="chip">양완수</span> <b style="font-size:12px;align-self:center">2명</b></div>
+<div class="bars">
+<div class="bar"><span>박준영</span><div class="tr"><div class="fl" style="width:14%;background:#791F1F"></div></div><span>3건 · 0.83</span></div>
+<div class="bar"><span>안시현</span><div class="tr"><div class="fl" style="width:14%;background:#97C459"></div></div><span>3건 · 4.00*</span></div>
+</div><div class="sol">안시현 #201 "신발 벗고 들어가시다가 넘어지셨는데" — 별점 없음</div></div>
+</div>
+<p class="sub" style="margin-top:6px">막대 길이 = 빈도 (21건 = 가득) · 막대 색 = 강도(평균 별점): <b style="color:#791F1F">1 이하</b> · <b style="color:#A32D2D">1~2</b> · <b style="color:#E24B4A">2~3</b> · <b style="color:#BA7517">3~3.5</b> · <b style="color:#639922">3.5 이상</b> · * 안시현 '들어가기'는 대기 · 좌식 · 자리를 묶은 3건, 4점 2건은 옆집으로 옮겨 만족한 리뷰</p>
+
+<h2>불편 × 팀원 — 원 크기 = 빈도, 색 = 강도 (빨갈수록 셈)</h2>
+<div class="legend"><span><span class="sw" style="background:#791F1F"></span>평균 별점 1 이하</span><span><span class="sw" style="background:#A32D2D"></span>1~2</span><span><span class="sw" style="background:#E24B4A"></span>2~3</span><span><span class="sw" style="background:#EF9F27"></span>3~3.5</span><span><span class="sw" style="background:#97C459"></span>3.5 이상</span><span><span class="sw" style="background:#B4B2A9"></span>별점 없음 · 0건</span><span>빈 칸 = 그 팀원 여정에 없음</span></div>
+<table class="hm">
+<tr><th class="l" style="width:270px">불편 → 우리가 할 일</th><th style="width:70px" class="l">해결</th><th>김여민</th><th class="me">박준영</th><th>안시현</th><th>양완수</th></tr>
+<tr><td class="k"><b>대기 · 웨이팅</b><small>덜 붐비는 시간 · 옆집 안내</small></td><td><span class="p md">중간</span></td>
+<td><span class="dot" style="width:40px;height:40px;background:#EF9F27">21</span><span class="val">3.15</span></td>
+<td><span class="dot" style="width:24px;height:24px;background:#A32D2D">5</span><span class="val">1.20</span></td>
+<td><span class="dot" style="width:22px;height:22px;background:#97C459">3</span><span class="val">4.00 (들어가기)</span></td>
+<td><span class="dot" style="width:39px;height:39px;background:#EF9F27">20</span><span class="val">3.48</span></td></tr>
+<tr><td class="k"><b>브레이크 · 마감 안내 부족</b><small>영업시간 · 브레이크 한 장 정리</small></td><td><span class="p hi">높음</span></td>
+<td><span class="dot" style="width:32px;height:32px;background:#E24B4A">11</span><span class="val">2.50</span></td>
+<td><span class="dot" style="width:22px;height:22px;background:#A32D2D">3</span><span class="val">1.75</span></td>
+<td class="empty">—</td><td class="empty">—</td></tr>
+<tr><td class="k"><b>좌식 · 신발 벗는 자리</b><small>입식 / 좌식 표시</small></td><td><span class="p md">중간</span></td>
+<td class="empty">—</td>
+<td><span class="dot" style="width:22px;height:22px;background:#791F1F">3</span><span class="val">0.83</span></td>
+<td><span class="dot" style="width:22px;height:22px;background:#97C459">3</span><span class="val">4.00 (들어가기)</span></td>
+<td class="empty">—</td></tr>
+<tr><td class="k"><b>블로그 · 추천만 믿고 실망</b><small>호불호 · 먹는 법 솔직 안내, 텐트 시음</small></td><td><span class="p md">중간</span></td>
+<td><span class="dot" style="width:20px;height:20px;background:#A32D2D">2</span><span class="val">1.50</span></td>
+<td><span class="dot" style="width:20px;height:20px;background:#A32D2D">2</span><span class="val">1.50</span></td>
+<td><span class="dot" style="width:18px;height:18px;background:#E24B4A">1</span><span class="val">2.00</span></td>
+<td class="empty">—</td></tr>
+<tr><td class="k"><b>먹는 법 안내 없음</b><small>오미 먹는 법 카드</small></td><td><span class="p hi">높음</span></td>
+<td><span class="dot" style="width:18px;height:18px;background:#791F1F">1</span><span class="val">1.00 (#38)</span></td>
+<td><span class="dot" style="width:18px;height:18px;background:#791F1F">1</span><span class="val">1.00 (#37 · 같은 리뷰)</span></td>
+<td class="empty">—</td><td class="empty">—</td></tr>
+<tr><td class="k"><b>인원별 주문 실랑이</b><small>"둘이면 반 마리, 넷이면 한 마리" 카드</small></td><td><span class="p hi">높음</span></td>
+<td class="empty">—</td><td class="empty">—</td>
+<td><span class="dot" style="width:22px;height:22px;background:#A32D2D">3</span><span class="val">1.25</span></td>
+<td class="empty">—</td></tr>
+<tr><td class="k"><b>가게 고르기 · 붐벼 옆집으로</b><small>오미 지도 9곳 같은 크기</small></td><td><span class="p hi">높음</span></td>
+<td class="empty">—</td>
+<td><span class="dot" style="width:23px;height:23px;background:#97C459">4</span><span class="val">3.75</span></td>
+<td class="empty">—</td>
+<td><span class="dot" style="width:22px;height:22px;background:#97C459">3</span><span class="val">5.00</span></td></tr>
+<tr><td class="k"><b>뼈 바르기 · 뼈그릇 없음</b><small>먹는 법 카드에 팁</small></td><td><span class="p md">중간</span></td>
+<td class="empty">—</td>
+<td><span class="dot" style="width:20px;height:20px;background:#EF9F27">2</span><span class="val">3.00</span></td>
+<td class="empty">—</td><td class="empty">—</td></tr>
+<tr><td class="k"><b>정보 찾기 · 카페 · 숙소 따로 검색</b><small>사이트 한곳에 지도 · 1박 안내</small></td><td><span class="p hi">높음</span></td>
+<td class="empty">—</td><td class="empty">—</td><td class="empty">—</td>
+<td><span class="dot" style="width:18px;height:18px;background:#B4B2A9">0</span><span class="val na">확인 못 함</span></td></tr>
+</table>
+
+<h2>팀원별 Top 3 · 기분이 가장 낮은 단계</h2>
+<div class="mem">
+<div class="mc"><div class="hd">김여민<small>20대 후반 야구팬 · 1박 2일 · 리뷰 401건</small></div><ol><li>브레이크 · 마감 안내 (11건 · 2.50 · 높음)</li><li>대기 · 웨이팅 (21건 · 3.15 · 중간)</li><li>먹는 법 안내 없음 (1건 · 1.00 · 높음)</li></ol><div class="low">가장 낮은 단계: 3 · 6 이동 (상상) · 확인 못 함 0 · 3 · 5 · 6 · 7</div></div>
+<div class="mc"><div class="hd me">박준영<small>혜진 씨 · 아이와 온 가족 → 부모님께 택배 · 리뷰 198건</small></div><ol><li>대기 길고 관리 안 됨 (5건 · 1.20 · 중간)</li><li>신발 벗는 방 (3건 · 0.83 · 중간)</li><li>마감 · 브레이크 안내 (3건 · 1.75 · 높음)</li></ol><div class="low">가장 낮은 단계: 4. 대기 · 주문 · 확인 못 함 텐트 · 걷는 길 · 택배</div></div>
+<div class="mc"><div class="hd">안시현<small>지은 씨 · 아빠 · 엄마 모시고 · 가족 리뷰</small></div><ol><li>인원별 주문 실랑이 (3건 · 1.25 · 높음)</li><li>들어가기 좌식 · 대기 (3건 · 4.00* · 중간)</li><li>블로그만 보고 기대 (1건 · 2.00 · 중간)</li></ol><div class="low">가장 낮은 단계: 3. 들어가기 · 4. 주문 · 확인 못 함 0단계 · 6단계 불편</div></div>
+<div class="mc"><div class="hd">양완수<small>아저씨 무리 4명 (가정) · 리뷰 298건</small></div><ol><li>무리 손님의 대기 (20건 · 3.48 · 중간)</li><li>가게 고르기 (3건 · 5.00 · 높음)</li><li><span class="na">없음</span> — 나머지 리뷰 0건</li></ol><div class="low">가장 낮은 단계: 가게 고르기 · 카페 · 숙소 (-2) · 리뷰 근거 없음</div></div>
+</div>
+<p class="foot">건수는 팀원끼리 더하지 않음 · 대기 빈도(김여민 · 양완수)에는 "대기 없이" 같은 말도 섞임 · 강도는 별점 있는 리뷰만 평균 · 박준영 #37과 김여민 #38은 본문이 같은 리뷰 · 리뷰는 각자 csv에서 열어 확인</p>
+</div></body></html>

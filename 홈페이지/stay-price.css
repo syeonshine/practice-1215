@@ -1,0 +1,11 @@
+/* Fixed historical prices: keep conditions beside each amount. */
+.stay-info li.stay-price-row{display:block}
+.stay-price-notice strong,.stay-price-notice span{display:block}
+.stay-price-notice strong{font-size:1rem;margin-bottom:.35rem}
+.stay-price-notice span{font-size:.875rem;line-height:1.7}
+.stay-info .stay-price-label{display:block;font-size:.875rem;font-weight:700;margin-bottom:.25rem}
+.stay-info .stay-price-date{display:block;font-size:.875rem;line-height:1.6;color:#465748;margin-top:.25rem}
+.stay-info .stay-price-condition{font-size:.875rem;line-height:1.65;overflow-wrap:anywhere}
+.place-body .btn-wrap{display:flex;flex-direction:column;align-items:stretch;gap:.35rem}
+.place-body .btn-wrap .btn{min-height:44px;white-space:normal;text-align:center}
+.stay-external-note{display:block;font-size:.875rem;line-height:1.6;color:#465748;text-align:center}

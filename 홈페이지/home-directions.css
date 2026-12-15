@@ -1,0 +1,25 @@
+.hero .home-directions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #b5c7a7;
+  border-radius: 12px;
+  background: #f4f7ed;
+  color: #31572b;
+  text-decoration: none;
+  line-height: 1.45;
+}
+.home-directions > svg { flex: 0 0 24px; }
+.home-directions > span { flex: 1; min-width: 0; }
+.home-directions b { display: block; font-size: 1rem; }
+.home-directions > span > span { display: block; font-size: .875rem; color: #4d6045; }
+.home-directions strong { flex: 0 0 auto; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
+.hero .home-directions:hover { background: #e8efde; border-color: #63844b; }
+.hero .home-directions:focus-visible { outline: 3px solid #31572b; outline-offset: 3px; }
+@media (max-width: 359px) {
+  .hero .home-directions { gap: 8px; padding: 10px; flex-wrap: wrap; }
+  .home-directions strong { margin-left: 32px; }
+}

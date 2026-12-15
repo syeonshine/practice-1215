@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6b3f">
+<title>오미 골목 안내 v2</title>
+<style>
+:root{--bg:#fbf8ee;--pn:#fffdf6;--ink:#1f2a22;--mu:#5d6b60;--ln:#e4dcc6;--g:#2f6b3f;--gs:#e6efe0;--iv:#f3ecd8;--onG:#fff;--o:#1f6b3a;--ob:#dff0dc;--b:#7a5600;--bb:#f7ebc9;--c:#8a3232;--cb:#f6e1dc;--u:#5a6359;--ub:#ecebe3;--map:#f2eddb;--tp:#eef0f3;--tl:#c9ced6;--ti:#2a3442}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a15;--pn:#1c241d;--ink:#e9e6da;--mu:#a7b2a6;--ln:#2f3a30;--g:#7fc08e;--gs:#213326;--iv:#232a22;--onG:#0f1d13;--o:#8fd6a0;--ob:#1d3524;--b:#e8c26a;--bb:#3a321a;--c:#ee9c92;--cb:#3b2220;--u:#b9c1b6;--ub:#2a302a;--map:#1e251f;--tp:#22262c;--tl:#3a414b;--ti:#d9dee6}}
+:root[data-theme="dark"]{--bg:#141a15;--pn:#1c241d;--ink:#e9e6da;--mu:#a7b2a6;--ln:#2f3a30;--g:#7fc08e;--gs:#213326;--iv:#232a22;--onG:#0f1d13;--o:#8fd6a0;--ob:#1d3524;--b:#e8c26a;--bb:#3a321a;--c:#ee9c92;--cb:#3b2220;--u:#b9c1b6;--ub:#2a302a;--map:#1e251f;--tp:#22262c;--tl:#3a414b;--ti:#d9dee6}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:14px;line-height:1.5}
+.app{position:relative;height:100vh;height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+@media (min-width:520px){.app{border-left:1px solid var(--ln);border-right:1px solid var(--ln)}}
+.top{flex:none;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;border-bottom:2px solid var(--g);display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--g)}
+.face{flex:none;border-radius:50%;background:var(--g);color:var(--onG);display:grid;place-items:center}
+.sub{flex:none;padding:5px 14px;font-size:11.5px;color:var(--mu);display:flex;justify-content:space-between}
+.sub b{font-weight:700;color:var(--ink)}
+#stage{flex:1;overflow-y:auto;padding:6px 14px 12px;-webkit-overflow-scrolling:touch}
+.sc{display:none}.sc.on{display:block}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.card.t{outline:2px dashed var(--g);outline-offset:1px}
+.bd{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.s-o{color:var(--o);background:var(--ob)}.s-b{color:var(--b);background:var(--bb)}.s-c{color:var(--c);background:var(--cb)}.s-u{color:var(--u);background:var(--ub)}
+.tg{display:inline-block;font-size:11px;border:1px solid var(--ln);border-radius:6px;padding:0 5px;margin:0 3px 2px 0;background:var(--iv);color:var(--ink)}
+.tg.u{background:transparent;border-style:dashed;color:var(--mu)}
+.rw{font-size:12px;color:var(--mu);line-height:1.45}
+.crowd{margin-top:5px;padding:5px 8px;border-radius:8px;background:var(--bb);color:var(--b);font-size:12px;line-height:1.4}
+.no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gs);color:var(--g);font-size:11.5px;margin-right:5px;font-weight:700}
+.chip{font:inherit;cursor:pointer;color:var(--ink);background:var(--pn);border:1px solid var(--ln);font-size:13px;padding:7px 13px;border-radius:999px;margin:0 6px 6px 0}
+.chip[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:var(--onG)}
+.nav{flex:none;padding:8px 14px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid var(--ln);display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.endnote{flex:none;display:none;padding:10px 14px calc(env(safe-area-inset-bottom) + 14px);border-top:1px solid var(--ln);text-align:center;font-size:13px;color:var(--mu)}
+.gb{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 0;background:var(--g);color:var(--onG);cursor:pointer}
+.sb{font:inherit;border:1px solid var(--ln);border-radius:10px;padding:11px 0;background:var(--pn);color:var(--ink);cursor:pointer}
+input,select,textarea{font:inherit;font-size:13px;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:5px 7px}
+.foot{font-size:11px;color:var(--mu);margin:14px 0 0;line-height:1.5}
+.tb{font:inherit;font-size:13px;cursor:pointer;border-radius:8px;padding:6px 10px;border:1px solid var(--tl);background:var(--tp);color:var(--ti)}
+.sheet{position:absolute;left:0;right:0;bottom:0;display:none;max-height:85%;overflow-y:auto;padding:10px 14px calc(env(safe-area-inset-bottom) + 14px);border-radius:16px 16px 0 0;background:var(--tp);color:var(--ti);border-top:2px solid var(--tl);font-size:12.5px}
+.sheet.open{display:block}
+.sheet select,.sheet textarea,.sheet input{background:var(--tp);color:var(--ti);border-color:var(--tl)}
+.sheet .gb{background:var(--ti);color:var(--tp)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="face" style="width:30px;height:30px;font-size:11px">오미</span>골목 안내</div>
+    <div style="display:flex;gap:8px;align-items:center"><div id="dots" style="display:flex;gap:5px" aria-hidden="true"></div><button class="tb" type="button" id="tOpen" style="padding:3px 9px;font-size:11.5px">진행자</button></div>
+  </header>
+  <div class="sub"><span id="stepName"></span><span>기준 <b id="nowL"></b></span></div>
+
+  <main id="stage">
+    <section class="sc on" aria-label="시작">
+      <div style="display:flex;gap:10px;margin:8px 0 14px"><span class="face" style="width:46px;height:46px;font-size:13px">오미</span>
+        <div style="background:var(--pn);border:1px solid var(--ln);border-radius:4px 16px 16px 16px;padding:11px 13px;font-size:15px;line-height:1.55">안녕하세요, 오미예요. 가려던 집 앞에 <b style="color:var(--g)">줄이 길어요.</b> 골목 정보를 천천히 둘러보세요.</div></div>
+      <p style="margin:0 0 6px;font-weight:700">누구와 왔다고 생각해 볼까요?</p>
+      <div data-q="with"><button class="chip" type="button">부모님</button><button class="chip" type="button">친구</button><button class="chip" type="button">혼자</button></div>
+      <p style="margin:8px 0 6px;font-weight:700">가게를 고를 때 가장 중요한 건?</p>
+      <div data-q="prio"><button class="chip" type="button">안 기다리기</button><button class="chip" type="button">입식 자리</button><button class="chip" type="button">가까운 거리</button><button class="chip" type="button">쉴 곳</button></div>
+      <p class="foot">수업용 기획안이며, 소개한 가게와 제휴하지 않았습니다. 영업시간 네이버 플레이스 (2026-11-25 확인) · 입식은 풍년오리탕만 확인 · 실시간 대기 인원은 알 수 없어요.</p>
+    </section>
+
+    <section class="sc" aria-label="골목 9곳">
+      <p class="rw" style="margin:2px 0 8px">같은 크기 · 번호 순서 (순위 아님) · 점선 = 가려던 집 · 노란 칸 = 덜 붐비는 시간 예측 (골목 리뷰 2건 기준, 가게별 자료 없음)</p>
+      <div id="cards"></div>
+    </section>
+
+    <section class="sc" aria-label="지도와 쉴 곳">
+      <p style="margin:2px 0 6px;font-weight:700">골목 지도</p>
+      <div style="background:var(--map);border:1px solid var(--ln);border-radius:12px;padding:4px"><svg id="map" viewBox="0 0 340 250" width="100%" role="img" aria-label="유동 오리탕 골목 약도"></svg></div>
+      <p class="rw" style="margin:4px 0 12px">● 오리탕집 ■ 카페 · 겹치지 않게 살짝 옮긴 점은 가는 선 끝이 실제 위치 · 좌표 OpenStreetMap (2026-11-25)</p>
+      <p style="margin:0 0 6px;font-weight:700">기다리는 동안 쉴 곳 <span class="rw" id="rBase"></span></p>
+      <div id="rest"></div>
+      <p class="rw" style="margin:4px 0 0">카페까지 거리 OSRM 보행 경로 (2026-11-25) · 카페 영업시간 2026-11-25 확인</p>
+    </section>
+  </main>
+
+  <nav class="nav" id="navBox">
+    <button class="sb" type="button" id="prev">이전</button><button class="gb" type="button" id="next">다음</button>
+  </nav>
+  <div class="endnote" id="endNote"><button class="sb" type="button" id="prev2" style="width:100%;margin-bottom:6px">이전 화면 다시 보기</button>다 보셨으면 진행자에게 어떻게 할지 말해 주세요</div>
+
+  <aside class="sheet" id="sheet" aria-label="진행자 기록">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>진행자 기록 · 손님에게 안 보이게</b><button class="tb" type="button" id="tClose" aria-label="닫기" style="padding:2px 9px">닫기</button></div>
+    <div style="line-height:1.8">사람 <select id="who"><option>A</option><option>B</option><option>C</option></select> · 성향 <b id="rP">—</b><br>
+      걸린 시간 <b id="sw" style="font-size:16px">0.0초</b> <span id="swState" style="font-size:11.5px">(② 화면이 열리면 시작)</span> <button class="tb" type="button" id="swReset" style="padding:1px 8px;font-size:11.5px">0으로</button></div>
+    <button class="gb" type="button" id="answered" style="width:100%;margin:6px 0">손님이 답했어요 (초시계 멈춤)</button>
+    <div style="display:grid;gap:6px">
+      <select id="ans" aria-label="고른 답"></select>
+      <textarea id="why" rows="2" placeholder="왜 그렇게 골랐어요? (말한 그대로)"></textarea>
+      <textarea id="lost" rows="1" placeholder="헤맨 곳 · &quot;이게 뭐예요?&quot;"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="tb" type="button" id="copy">기록 복사</button><button class="tb" type="button" id="nextP">다음 사람 ↺</button></div>
+      <span id="msg" style="font-size:11.5px"></span>
+      <div style="border-top:1px dashed var(--tl);padding-top:6px;display:grid;gap:5px;font-size:11.5px">
+        <span>진행자 설정 (시험 상황)</span>
+        <label>가려던 집 <select id="tSel"></select></label>
+        <label><input type="date" id="dIn" aria-label="기준 날짜"> <input type="time" id="tIn" step="600" aria-label="기준 시각"> <button class="tb" type="button" id="nowBtn" style="padding:2px 8px">지금</button></label>
+      </div>
+      <span style="font-size:11.5px">저장하지 않아요. 맞다고 보는 선: 3명 중 2명 이상이 자기 성향과 화면 정보로 이유를 말한다.</span>
+    </div>
+  </aside>
+</div>
+<script>
+const P={"youngmi":[35.1613929,126.9055099],"taehwa":[35.1610392,126.9051569],"youngyang":[35.1613819,126.9051694],"pungnyeon":[35.1616443,126.9056935],"youngil":[35.1612901,126.90583],"jangseong":[35.161454,126.906224],"hyundae":[35.1611598,126.9054527],"younggwang":[35.1620649,126.9061345],"bomi":[35.1602209,126.9055665],"cafe-orimu":[35.1613748,126.9057301]};
+const R={"jangseong":{"cafe-orimu":[40,32],"cafe-happy":[446,357],"trail":[1321,1057],"cafe-yudong":[212,170]},"pungnyeon":{"cafe-orimu":[13,10],"cafe-happy":[499,399],"trail":[1374,1099],"cafe-yudong":[265,212]},"youngil":{"cafe-orimu":[12,9],"cafe-happy":[474,380],"trail":[1350,1080],"cafe-yudong":[241,192]},"youngyang":{"cafe-orimu":[86,69],"cafe-happy":[511,409],"trail":[1382,1105],"cafe-yudong":[264,211]},"younggwang":{"cafe-orimu":[161,129],"cafe-happy":[610,488],"trail":[1254,1003],"cafe-yudong":[377,301]},"bomi":{"cafe-orimu":[266,213],"cafe-happy":[332,266],"trail":[1485,1188],"cafe-yudong":[84,67]},"taehwa":{"cafe-orimu":[132,106],"cafe-happy":[472,378],"trail":[1427,1142],"cafe-yudong":[238,190]},"hyundae":{"cafe-orimu":[154,123],"cafe-happy":[450,360],"trail":[1428,1143],"cafe-yudong":[217,173]},"youngmi":{"cafe-orimu":[20,16],"cafe-happy":[506,404],"trail":[1381,1105],"cafe-yudong":[272,218]}};
+const S=[
+{id:'youngmi',n:'영미오리탕',pk:1,seat:0,ex:[],s:{o:'11:00',c:'21:00',l:'20:00',mc:[[1,1]],br:[{d:[0,6],s:'15:00',e:'17:00'}]},bt:'주말 15:00–17:00'},
+{id:'taehwa',n:'태화오리탕',pk:1,seat:0,ex:['단체'],s:{o:'11:00',c:'22:00',l:'21:00',wo:'10:30',mc:[[1,1]],br:[{d:[0,6],s:'15:30',e:'16:30'}]},bt:'주말 15:30–16:30'},
+{id:'youngyang',n:'영양오리탕',pk:1,seat:0,ex:['단체'],s:{o:'11:00',c:'22:00',l:null,mc:[],br:[]},bt:'없음 (매장 문의)'},
+{id:'pungnyeon',n:'풍년오리탕',pk:1,seat:1,ex:['단체'],s:{o:'11:00',c:'21:00',l:'20:30',mc:[[1,1]],br:[]},bt:'없음'},
+{id:'youngil',n:'영일오리탕',pk:1,seat:0,ex:['유아의자','1인분'],s:{o:'10:00',c:'21:00',l:'20:30',mc:[[1,1]],br:[]},bt:'없음'},
+{id:'jangseong',n:'장성오리탕',pk:1,seat:0,ex:['유아의자'],s:{tmp:1},bt:'—'},
+{id:'hyundae',n:'현대오리탕',pk:0,seat:0,ex:[],s:{o:'11:00',c:'21:00',l:null,mc:[[1,1],[0,4]],br:[{d:[0,1,2,3,4,5,6],s:'14:00',e:'17:00'}]},bt:'매일 14:00–17:00'},
+{id:'younggwang',n:'영광오리탕',pk:0,seat:0,ex:[],s:{o:'09:00',c:'22:00',l:null,mc:[],br:[]},bt:'없음 (매장 문의)'},
+{id:'bomi',n:'보미약오리탕',pk:0,seat:0,ex:[],s:null,bt:'매장 문의'}];
+const C=[{id:'cafe-orimu',n:'카페 오리무중',h:'11:00–21:00 · 첫째 월 휴무',s:{o:'11:00',c:'21:00',mc:[[1,1]],wk:[]}},{id:'cafe-yudong',n:'유동 카페',h:'평일 08:30–19:30 · 토 ~17:00 · 일 휴무',s:{o:'08:30',c:'19:30',sat:'17:00',mc:[],wk:[0]}},{id:'cafe-happy',n:'해피 카페',h:'평일 08:00–18:00 · 토 ~15:00 · 일 휴무',s:{o:'08:00',c:'18:00',sat:'15:00',mc:[],wk:[0]}},{id:'trail',n:'푸른길 공원 산책',h:'공원 · 늘 열림',s:'always'}];
+const D='일월화수목금토',NAMES=['① 시작','② 골목 9곳','③ 지도 · 쉴 곳'];
+const $=i=>document.getElementById(i),mm=t=>{const[a,b]=t.split(':').map(Number);return a*60+b},f=x=>`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`;
+function seoulNow(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=k=>p.find(x=>x.type===k).value;return{date:`${g('year')}-${g('month')}-${g('day')}`,time:`${g('hour')==='24'?'00':g('hour')}:${g('minute')}`}}
+function cur(){const[y,mo,d]=$('dIn').value.split('-').map(Number);const dt=new Date(y,mo-1,d);return{dow:dt.getDay(),nth:Math.floor((d-1)/7)+1,min:mm($('tIn').value||'12:00')}}
+function stAt(st,c,min){if(!st.s)return{k:'s-u',t:'확인 전',x:'영업시간 매장 문의'};const s=st.s;if(s.tmp)return{k:'s-c',t:'임시 휴무',x:'재개일 매장 문의'};if(s.mc.some(([w,n])=>w===c.dow&&n===c.nth))return{k:'s-c',t:'오늘 휴무',x:'정기 휴무일'};const o=mm((c.dow===0||c.dow===6)&&s.wo?s.wo:s.o),cl=mm(s.c);if(min<o)return{k:'s-c',t:'영업 전',x:`${f(o)}에 열어요`};if(min>=cl)return{k:'s-c',t:'영업 끝',x:`${f(cl)}에 닫았어요`};const b=s.br.find(b=>b.d.includes(c.dow)&&min>=mm(b.s)&&min<mm(b.e));if(b)return{k:'s-b',t:'쉬는 시간',x:`${b.e}에 다시 열어요`,b};if(s.l&&min>=mm(s.l))return{k:'s-b',t:'주문 마감',x:`마감 ${s.l}`};const nb=s.br.find(b=>b.d.includes(c.dow)&&min<mm(b.s));return{k:'s-o',t:'영업 중',x:nb?`${nb.s}부터 쉬는 시간`:(s.l?`주문 마감 ${s.l}`:`${s.c}까지`)}}
+function crowd(st,c){if(!st.s)return'덜 붐비는 시간 · 확인 전 (영업시간 모름)';if(st.s.tmp)return'덜 붐비는 시간 · 지금은 임시 휴무';const r=stAt(st,c,840);if(r.t==='영업 중'||r.t==='주문 마감')return'덜 붐비는 시간 (예측) · 밥때 지난 오후 2시쯤';if(r.t==='쉬는 시간')return`덜 붐비는 시간 (예측) · 오후 2시쯤 — 단, 오늘은 ${r.b.s}–${r.b.e} 쉬는 시간이라 ${r.b.e} 이후`;return`덜 붐비는 시간 (예측) · 오늘은 ${r.t}`}
+function cafe(cf,c){if(cf.s==='always')return{k:'s-o',t:'열림'};const s=cf.s;if(s.wk.includes(c.dow)||s.mc.some(([w,n])=>w===c.dow&&n===c.nth))return{k:'s-c',t:'오늘 휴무'};const cl=mm(c.dow===6&&s.sat?s.sat:s.c);if(c.min<mm(s.o))return{k:'s-c',t:`${s.o} 열림`};if(c.min>=cl)return{k:'s-c',t:'영업 끝'};return{k:'s-o',t:`${f(cl)}까지`}}
+function dist(a,b){const r=x=>x*Math.PI/180,p=P[a],q=P[b],h=Math.sin(r(q[0]-p[0])/2)**2+Math.cos(r(p[0]))*Math.cos(r(q[0]))*Math.sin(r(q[1]-p[1])/2)**2;return 2*6371000*Math.asin(Math.sqrt(h))}
+function render(){const c=cur(),t=$('tSel').value,tn=S.find(s=>s.id===t).n;$('nowL').textContent=`${$('dIn').value.slice(5).replace('-','/')}(${D[c.dow]}) ${f(c.min)}`;
+$('cards').innerHTML=S.map((st,i)=>{const r=stAt(st,c,c.min);const tags=[st.seat?'<span class="tg">입식</span>':'<span class="tg u">입식/좌식 확인 전</span>',st.pk?'<span class="tg">주차</span>':'<span class="tg u">주차 문의</span>',...st.ex.map(x=>`<span class="tg">${x}</span>`)].join('');const d=st.id===t?'가려던 집':`이 집에서 직선 약 ${Math.round(dist(t,st.id)/10)*10}m`;
+return `<article class="card${st.id===t?' t':''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-weight:700;font-size:15px"><span class="no">${i+1}</span>${st.n}</span><span class="bd ${r.k}">${r.t}</span></div><div class="rw">${r.x} · ${d}</div><div style="margin-top:3px">${tags}</div><div class="rw">쉬는 시간 ${st.bt}</div><div class="crowd">${crowd(st,c)}</div></article>`}).join('');
+const rr=R[t];$('rBase').textContent=`· ${tn} 앞에서`;$('rest').innerHTML=C.map(cf=>{const x=rr[cf.id],k=cafe(cf,c);return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--iv)"><div><div style="font-weight:700">${cf.n}</div><div class="rw">${cf.id==='trail'?(x[0]/1000).toFixed(1)+'km':x[0]+'m'} · 도보 ${Math.max(1,Math.round(x[1]/60))}분 · ${cf.h}</div></div><span class="bd ${k.k}">${k.t}</span></div>`}).join('');
+const keep=$('ans').value;$('ans').innerHTML=['고른 답 선택','기다린다 ('+tn+')','다른 시간에 온다',...S.filter(s=>s.id!==t).map(s=>`${s.n}으로 옮긴다`),'기타 (이유 칸에 적기)'].map((x,i)=>`<option ${i===0?'value=""':''}>${x}</option>`).join('');if([...$('ans').options].some(o=>o.value===keep))$('ans').value=keep;map(t)}
+function map(t){const ids=[...S.map(s=>s.id),'cafe-orimu'],la=ids.map(i=>P[i][0]),lo=ids.map(i=>P[i][1]),k=Math.cos(35.16*Math.PI/180),W=340,H=250,pd=30,a0=Math.min(...la),a1=Math.max(...la),o0=Math.min(...lo),o1=Math.max(...lo),sc=Math.min((W-2*pd)/((o1-o0)*k),(H-2*pd)/(a1-a0)),ox=(W-(o1-o0)*k*sc)/2,oy=(H-(a1-a0)*sc)/2;
+const pts=ids.map(id=>{const x=ox+(P[id][1]-o0)*k*sc,y=H-oy-(P[id][0]-a0)*sc;return{id,x0:x,y0:y,x,y}});for(let it=0;it<200;it++){for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const A=pts[i],B=pts[j];let dx=B.x-A.x,dy=B.y-A.y,dd=Math.hypot(dx,dy);if(dd<24){if(dd<.01){dx=1;dy=0;dd=1}const p=(24-dd)/2;dx/=dd;dy/=dd;A.x-=dx*p;A.y-=dy*p;B.x+=dx*p;B.y+=dy*p}}pts.forEach(p=>{p.x=Math.min(W-14,Math.max(14,p.x));p.y=Math.min(H-22,Math.max(22,p.y))})}
+const at=id=>pts.find(p=>p.id===id),r=R[t];let g=`<g fill="var(--mu)" font-size="10"><text x="6" y="13">↑ 북</text><text x="${W-6}" y="13" text-anchor="end">푸른길 → 약 1.4km</text><text x="${W-6}" y="${H-5}" text-anchor="end">↘ 유동 카페 ${r['cafe-yudong'][0]}m · 해피 카페 ${r['cafe-happy'][0]}m</text></g>`;
+pts.forEach(p=>{if(Math.hypot(p.x-p.x0,p.y-p.y0)>2)g+=`<line x1="${p.x0}" y1="${p.y0}" x2="${p.x}" y2="${p.y}" stroke="var(--mu)" stroke-width="1"/><circle cx="${p.x0}" cy="${p.y0}" r="1.8" fill="var(--mu)"/>`});
+{const p=at('cafe-orimu');g+=`<rect x="${p.x-7}" y="${p.y-7}" width="14" height="14" rx="2" fill="var(--mu)"/><text x="${p.x}" y="${p.y-11}" text-anchor="middle" font-size="10" fill="var(--mu)">오리무중</text>`}
+S.forEach((st,i)=>{const p=at(st.id);g+=`${st.id===t?`<circle cx="${p.x}" cy="${p.y}" r="14" fill="none" stroke="var(--g)" stroke-width="2" stroke-dasharray="3 2"/>`:''}<circle cx="${p.x}" cy="${p.y}" r="10" fill="var(--g)"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--onG)">${i+1}</text>`});$('map').innerHTML=g}
+let step=0,t0=0,acc=0,tk=null,stopped=false;const pref={with:'',prio:''};const scs=[...document.querySelectorAll('.sc')];
+const show=()=>{$('sw').textContent=((acc+(t0?Date.now()-t0:0))/1000).toFixed(1)+'초'};
+function go(n){step=Math.max(0,Math.min(2,n));scs.forEach((s,i)=>s.classList.toggle('on',i===step));$('stage').scrollTop=0;$('stepName').textContent=NAMES[step];$('dots').innerHTML=NAMES.map((_,i)=>`<span style="width:${i===step?18:7}px;height:7px;border-radius:4px;background:${i<=step?'var(--g)':'var(--ln)'}"></span>`).join('');$('prev').style.visibility=step===0?'hidden':'visible';const last=step===2;$('navBox').style.display=last?'none':'grid';$('endNote').style.display=last?'block':'none';if(step===1&&!t0&&!stopped){t0=Date.now();tk=setInterval(show,100);$('swState').textContent='(재는 중)'}}
+function stopW(){if(t0){acc+=Date.now()-t0;t0=0;clearInterval(tk);show()}stopped=true;$('swState').textContent='(멈춤)'}
+function resetWatch(){t0=0;acc=0;stopped=false;clearInterval(tk);show();$('swState').textContent='(② 화면이 열리면 시작)'}
+function reset(){resetWatch();pref.with=pref.prio='';$('rP').textContent='—';$('ans').value='';$('why').value='';$('lost').value='';$('msg').textContent='';document.querySelectorAll('.chip[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));const w=$('who');w.selectedIndex=(w.selectedIndex+1)%w.options.length}
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;b.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));pref[b.dataset.q]=c.textContent;$('rP').textContent=[pref.with,pref.prio].filter(Boolean).join(' · ')}));
+$('tOpen').onclick=()=>$('sheet').classList.add('open');$('tClose').onclick=()=>$('sheet').classList.remove('open');
+$('answered').onclick=stopW;$('swReset').onclick=resetWatch;
+$('ans').addEventListener('change',()=>{if($('ans').value)$('msg').textContent=''});
+$('copy').onclick=async()=>{if(!$('ans').value){$('msg').textContent='고른 답을 먼저 골라 주세요';$('ans').focus();return}const txt=[`날짜 ${seoulNow().date}`,`사람 ${$('who').value}`,`성향 ${$('rP').textContent}`,`기준 시각 ${$('nowL').textContent} · 가려던 집 ${S.find(s=>s.id===$('tSel').value).n}`,`고른 답 ${$('ans').value}`,`이유 ${$('why').value}`,`걸린 시간 ${$('sw').textContent}`,`헤맨 곳 ${$('lost').value}`].join('\n');
+try{await navigator.clipboard.writeText(txt);$('msg').textContent='복사했어요'}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('msg').textContent='복사했어요'}catch(_){$('msg').textContent='복사 실패 — 직접 옮겨 적어 주세요'}ta.remove()}};
+$('nextP').onclick=()=>{reset();$('sheet').classList.remove('open');go(0)};
+$('next').onclick=()=>go(step+1);$('prev').onclick=()=>go(step-1);$('prev2').onclick=()=>go(1);
+$('tSel').innerHTML=S.map((s,i)=>`<option value="${s.id}">${i+1}. ${s.n}</option>`).join('');
+function setNow(){const n=seoulNow();$('dIn').value=n.date;$('tIn').value=n.time;render()}
+['dIn','tIn','tSel'].forEach(i=>$(i).addEventListener('input',render));$('nowBtn').onclick=setNow;
+setNow();go(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* 코스 금액과 실제 예약·주문 경로를 가까이 배치한다. */
+.bundle-use { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin-bottom: 28px; scroll-margin-top: 88px; }
+.bundle-use h2 { font-size: 25px; letter-spacing: -.7px; margin: 4px 0 8px; }
+.bundle-use > p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.use-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0 18px; counter-reset: use; }
+.use-steps li { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.use-steps li::before { counter-increment: use; content: counter(use); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; background: var(--green); font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+.use-steps h3 { font-size: 17px; margin-bottom: 5px; }
+.use-steps p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.use-scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.use-scope h3 { font-size: 14px; color: var(--green-dark); margin-bottom: 4px; }
+.use-scope p { font-size: 14px; line-height: 1.7; }
+.bundle-use .use-important { background: var(--green-soft); color: var(--green-dark); border-radius: 10px; padding: 12px 14px; margin-top: 16px; }
+.pricebox .price-help { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.booking-actions { display: grid; gap: 8px; width: 100%; margin-top: 6px; }
+.pricebox .booking-actions .btn { align-self: auto; justify-content: center; margin-top: 0; min-height: 42px; padding-inline: 10px; }
+.pricebox .booking-note { font-size: 14px; color: var(--muted); line-height: 1.65; }
+.pricebox .usage-link { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; font-weight: 700; color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
+.bundle-card .bc-price span { line-height: 1.6; }
+@media (max-width: 760px) {
+  .bundle-use { padding: 22px 18px; }
+  .bundle-use h2 { font-size: 23px; }
+  .use-steps, .use-scope { grid-template-columns: minmax(0, 1fr); }
+  .use-steps { gap: 10px; margin-block: 16px; }
+  .use-steps li { padding: 16px; }
+  .use-steps h3 { font-size: 18px; }
+  .use-steps p, .use-scope p, .pricebox .price-help, .pricebox .booking-note { font-size: 14px; }
+  .pricebox .booking-actions .btn { min-height: 46px; }
+}

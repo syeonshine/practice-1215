@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오미 포지셔닝 지도</title>
+<style>
+:root{
+  --bg:#faf8f4; --card:#ffffff; --ink:#1f1d1a; --muted:#6b665e; --line:#ddd7cc; --grid:#ece7de;
+  --dot:#7a8699; --dot-q:#b9b2a5; --ours:#d9480f; --ours-soft:#fde4d6; --empty:#eaf4ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161513; --card:#201f1c; --ink:#f1ede6; --muted:#a8a196; --line:#3a3731; --grid:#2b2925;
+    --dot:#9aa7bb; --dot-q:#6c665c; --ours:#ff8a4c; --ours-soft:#4a2a1a; --empty:#1d2a20;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161513; --card:#201f1c; --ink:#f1ede6; --muted:#a8a196; --line:#3a3731; --grid:#2b2925;
+  --dot:#9aa7bb; --dot-q:#6c665c; --ours:#ff8a4c; --ours-soft:#4a2a1a; --empty:#1d2a20;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:18px;margin:32px 0 8px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px}
+.axes div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.axes b{display:block}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:50%;display:inline-block}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--grid)}
+td.n{text-align:center;white-space:nowrap}
+tr.ours td{background:var(--ours-soft)}
+.tag{font-size:12px;color:var(--muted)}
+ul{padding-left:20px;margin:6px 0}
+@media (max-width:640px){ .axes{grid-template-columns:1fr} h1{font-size:20px} }
+</style>
+</head>
+<body>
+<main>
+<h1>오미 포지셔닝 지도 — 경쟁 · 대체재를 두 축 위에</h1>
+<p class="meta">작성: 김여민 (Claude(AI)와 정리) · 2026-12-01 · <b>팀 확인 전</b> · 바탕: <a href="my-competitors.md">my-competitors.md</a>의 이름 13개 + 우리 서비스 1개 · 그 표에 없는 이름은 넣지 않았다</p>
+
+<div class="axes">
+  <div><b>가로 축 — 줄 앞에서 바로 쓸 수 있나</b>왼쪽 0: 미리 집에서 읽거나 다른 날 해야 한다 → 오른쪽 10: 가게 앞 줄에서 지금 바로 쓴다 (부모님을 세워 둔 채 고르는 순간)</div>
+  <div><b>세로 축 — 부모님 모시고 갈 때 필요한 정보가 있나</b>아래 0: 없다 → 위 10: 입식 / 좌식 · 지금 영업 중 · 걷는 시간 · 인원별 주문 · 먹는 법이 다 있다</div>
+</div>
+
+<div class="card">
+  <svg id="map" viewBox="0 0 760 560" role="img" aria-label="경쟁 · 대체재 13개와 오미의 위치 지도"></svg>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--ours)"></i>우리 서비스 (오미)</span>
+    <span><i class="sw" style="background:var(--dot)"></i>경쟁 · 대체재 (근거 있음)</span>
+    <span><i class="sw" style="background:var(--dot-q)"></i>근거 적음 · 조사 필요 (위치는 판단)</span>
+    <span>● 직접 · ■ 간접 · ▲ 대체재</span>
+  </div>
+</div>
+
+<h2>지도에서 보이는 것</h2>
+<ul>
+  <li><b>오른쪽 위(줄 앞에서 바로 + 부모님 정보 7 이상)가 비어 있다.</b> 오미만 그 자리를 노린다. 가장 가까운 것은 가게 자체 안내지만, 그 가게 하나의 정보뿐이다. (판단)</li>
+  <li>오른쪽 아래에는 <b>그냥 기다리기 · 옆집으로 옮기기</b>가 있다. 바로 할 수 있지만 정보가 없다. 손님이 가장 많이 하는 행동이라 오미가 먼저 이겨야 하는 상대다 (my-competitors.md 4절).</li>
+  <li>왼쪽(블로그 · 공식 안내 · 맛집 정리 · 방송)은 정보는 있지만 <b>미리 읽어야</b> 한다. 줄 앞 30초에는 쓰기 어렵다.</li>
+  <li>네이버 지도는 가운데에 있다. 가게가 원격 줄서기를 연동하면 오른쪽 아래(원격 줄서기)와 합쳐져 더 위협이 된다 (팀 `market/competitors.md`, 양완수 표).</li>
+  <li>오미의 위치는 <b>아직 만들지 않은 계획</b>(김여민/spec/my-spec.md)이라 판단이다. 완료 기준(3명이 30초 안에 정하나)으로 확인해야 한다.</li>
+</ul>
+
+<h2>점마다 위치를 정한 이유</h2>
+<div class="table-wrap">
+<table id="reasons">
+  <thead><tr><th>이름</th><th>구분</th><th>가로<br>바로 쓰나</th><th>세로<br>부모님 정보</th><th>이유 (숫자 근거가 없으면 (판단))</th></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+
+<h2>팀원끼리 다른 축으로 그려 보기</h2>
+<p>같은 이름이라도 축이 바뀌면 자리가 달라진다. 내 축은 <b>"줄 앞에서 바로" × "부모님 정보"</b>다. 다른 사람은 아래처럼 다른 축을 골라 보면 비교가 된다 (제안 · 아직 정하지 않음).</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>축 짝 (제안)</th><th>가로</th><th>세로</th><th>무엇이 보일까 (판단)</th></tr></thead>
+  <tbody>
+    <tr><td>김여민 (이 파일)</td><td>줄 앞에서 바로 쓸 수 있나</td><td>부모님 맞춤 정보가 있나</td><td>"그냥 기다리기"와 오미의 차이</td></tr>
+    <tr><td>후보 A</td><td>기다리는 시간이 줄어드나</td><td>골목에 와서 먹는 경험이 남나</td><td>택배 · 밀키트 · 원격 줄서기가 어디서 오미와 다른지</td></tr>
+    <tr><td>후보 B</td><td>정보를 믿을 수 있나 (확인 날짜 · 공식)</td><td>9곳을 한 번에 비교하나</td><td>공식 안내 · 맛집 정리 사이트 · 블로그의 차이</td></tr>
+    <tr><td>후보 C</td><td>돈 · 수고가 드나</td><td>처음 온 사람도 헤매지 않나</td><td>가게 자체 안내 · 사장님 설명과 오미 카드의 차이</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="meta" style="margin-top:24px">숫자 근거 표기: 김 = 김여민, 박 = 박준영, 안 = 안시현, 양 = 양완수. 팀원끼리 건수는 더하지 않았다. 링크 · 가게 정보는 raw-search.md (Codex 검색, 2026-12-01) 기준이다.</p>
+</main>
+
+<script>
+// 이름 · 구분 · x(0~10) · y(0~10) · 근거 수준 · 이유 · 라벨 방향
+const P = [
+  {n:"오미 (우리 서비스)", k:"우리", x:8.6, y:9.0, q:"ours", side:"l",
+   r:"(판단) 아직 만들지 않음. 계획: 줄 앞 한 화면 · 30초 안에 결정 (가로), 9곳 입식 / 좌식 · 영업 중 · 걷는 시간 · 인원별 주문 · 먹는 법 (세로) — 김여민/spec/my-spec.md 기능 1~3"},
+  {n:"네이버 지도 · 플레이스", k:"직접", x:6.8, y:4.2, q:"ok",
+   r:"가로: 휴대폰으로 바로 열지만 한 번에 한 가게씩 본다 (판단). 세로: 영미 · 영일은 영업시간 · 휴무 · 라스트오더가 나오고, 실시간 대기 · 혼잡도는 찾지 못함 (raw-search 2번). 입식 · 먹는 법은 모아 주지 않는다 (판단)"},
+  {n:"카카오맵", k:"직접", x:6.0, y:2.6, q:"q",
+   r:"(판단) 상세 화면을 확인하지 못함 — 조사 필요 (raw-search 2번). 지도 앱이라 바로 쓰지만 정보는 네이버보다 적다고 봄"},
+  {n:"원격 줄서기 · 예약", k:"직접", x:7.6, y:1.0, q:"ok",
+   r:"가로: 줄 앞에서 바로 쓰는 도구 (판단). 세로: 순서만 알려 준다. 영미 · 영일 · 풍년 모두 원격 줄서기 근거 없음, 영일은 전화 예약 (raw-search 1번) — 골목에서는 사실상 정보가 없다"},
+  {n:"공식 관광 안내", k:"직접", x:2.0, y:4.4, q:"ok",
+   r:"가로: 골목 소개 · 9곳 목록을 미리 읽는 페이지 (판단). 세로: 북구청 9곳 주소 · 연락처 · 주메뉴, 열린관광 무장애 정보. 이용시간은 \"점포별로 다름\" (raw-search 3번)"},
+  {n:"블로그 후기", k:"간접", x:1.8, y:5.6, q:"ok",
+   r:"가로: 글이 길어 줄 앞 30초에 읽기 어렵다 (판단). 세로: 사진 · 먹는 법 · 포장법까지 자세하지만 믿고 왔다 실망 김 2 · 박 2 · 안 1건 (pain-total 4번)"},
+  {n:"유튜브 · 방송", k:"간접", x:1.0, y:2.0, q:"ok",
+   r:"가로: 오기 전에 보는 영상 (판단). 세로: 한 가게씩 소개 — 방송 3편 · 유튜브 1편 확인 (raw-search 5번). 부모님 맞춤 정보는 적다 (판단)"},
+  {n:"맛집 정리 사이트", k:"간접", x:3.4, y:5.0, q:"ok",
+   r:"가로: 글 형식이라 미리 읽는다 (판단). 세로: 영미 영업시간 · 주말 브레이크타임까지 정리 (맛집노트, 2026.11.12 수정, raw-search 2번). 입식 · 먹는 법은 확인 못 함"},
+  {n:"가게 자체 안내 (웨이팅 체계 · 사장님 설명)", k:"간접", x:9.2, y:5.8, q:"ok", side:"l",
+   r:"가로: 가게 앞 · 자리에서 바로 듣는다 (판단). 세로: 먹는 법 설명에 ★5 (김 #355), 웨이팅 체계에 만족 (박 #42). 하지만 가게마다 다르고 안내 없으면 ★1 (박 #37) — 그 가게 하나 정보뿐"},
+  {n:"포장 · 택배 · 밀키트", k:"간접", x:0.6, y:3.4, q:"ok",
+   r:"가로: 줄 앞 결정이 아니라 미리 주문한다 (판단). 세로: 포장 · 택배 언급 지도 10 · 블로그 10건 (김). 영미 · 영일 · 태화 택배 (raw-search 4번). 부모님과 골목에서 먹는 정보는 아니다"},
+  {n:"그냥 줄 서서 기다리기", k:"대체", x:9.9, y:0.2, q:"ok", side:"l",
+   r:"가로: 아무것도 안 해도 된다 — 가장 오른쪽 (판단). 세로: 정보 없음. 오픈런해도 1시간 넘게 대기 (김 #25 ★0.5). 대기 불편 김 21 · 박 5 · 안 3 · 양 20건 (pain-top3 1위)"},
+  {n:"직접 걸어 보고 옆집으로", k:"대체", x:9.0, y:1.6, q:"ok", side:"l",
+   r:"가로: 줄 보고 바로 옮긴다. 세로: 옆집이 입식인지 · 열었는지 모르고 간다 (판단). 옮긴 손님 박 4건 · ★3.75 (pain-total 7번)"},
+  {n:"다른 날 · 다른 시간에 오기", k:"대체", x:4.2, y:0.6, q:"q",
+   r:"(판단) 줄 앞에서 \"다음에 오자\"는 바로 정하지만 다시 와야 한다. 덜 붐비는 시간 근거는 리뷰 2건 — 조사 필요 (readme.md 미확인)"},
+  {n:"다른 보양식으로 가기", k:"대체", x:2.4, y:2.8, q:"q",
+   r:"(판단) 다른 곳을 다시 찾아야 한다. 백숙 · 삼계탕 · 추어탕에 부모님 외식 후기는 있다 (raw-search 6번). 오리탕 대신 골랐다는 자료는 없음 — 조사 필요"}
+];
+
+const svg = document.getElementById("map");
+const W=760,H=560, L=70,R=30,T=30,B=70, pw=W-L-R, ph=H-T-B;
+const X = v => L + v/10*pw, Y = v => T + (10-v)/10*ph;
+const ns="http://www.w3.org/2000/svg";
+const el=(t,a,txt)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function draw(){
+  svg.innerHTML="";
+  // 빈 칸 (오른쪽 위) 강조
+  el("rect",{x:X(5),y:Y(10),width:X(10)-X(5),height:Y(7)-Y(10),fill:css("--empty")});
+  el("text",{x:X(5)+8,y:Y(10)+18,"font-size":12,fill:css("--muted")},"비어 있는 자리 — 바로 + 정보 많음");
+  for(let i=0;i<=10;i++){
+    el("line",{x1:X(i),y1:Y(0),x2:X(i),y2:Y(10),stroke:css("--grid")});
+    el("line",{x1:X(0),y1:Y(i),x2:X(10),y2:Y(i),stroke:css("--grid")});
+  }
+  el("line",{x1:X(5),y1:Y(0),x2:X(5),y2:Y(10),stroke:css("--line"),"stroke-width":1.5});
+  el("line",{x1:X(0),y1:Y(5),x2:X(10),y2:Y(5),stroke:css("--line"),"stroke-width":1.5});
+  el("rect",{x:X(0),y:Y(10),width:pw,height:ph,fill:"none",stroke:css("--line")});
+  el("text",{x:X(0),y:H-38,"font-size":12,fill:css("--muted")},"← 미리 · 다른 날");
+  el("text",{x:X(10),y:H-38,"font-size":12,fill:css("--muted"),"text-anchor":"end"},"줄 앞에서 지금 →");
+  el("text",{x:X(5),y:H-14,"font-size":14,"font-weight":700,fill:css("--ink"),"text-anchor":"middle"},"줄 앞에서 바로 쓸 수 있나");
+  const ty=el("text",{x:22,y:Y(5),"font-size":14,"font-weight":700,fill:css("--ink"),"text-anchor":"middle",transform:`rotate(-90 22 ${Y(5)})`},"부모님 모시고 갈 때 필요한 정보");
+  el("text",{x:44,y:Y(10)+4,"font-size":12,fill:css("--muted"),"text-anchor":"middle"},"많음");
+  el("text",{x:44,y:Y(0),"font-size":12,fill:css("--muted"),"text-anchor":"middle"},"없음");
+
+  for(const p of P){
+    const cx=X(p.x), cy=Y(p.y);
+    const col = p.q==="ours"?css("--ours"):p.q==="q"?css("--dot-q"):css("--dot");
+    const r = p.q==="ours"?11:7;
+    if(p.k==="간접") el("rect",{x:cx-r,y:cy-r,width:r*2,height:r*2,fill:col,rx:2});
+    else if(p.k==="대체") el("polygon",{points:`${cx},${cy-r-1} ${cx-r-1},${cy+r} ${cx+r+1},${cy+r}`,fill:col});
+    else el("circle",{cx,cy,r,fill:col,stroke:p.q==="ours"?css("--card"):"none","stroke-width":2});
+    const left = p.side==="l";
+    let label=p.n; if(label.length>14 && p.q!=="ours") label=label.replace(/ \(.*\)$/,"");
+    const t=el("text",{x:cx+(left?-r-6:r+6),y:cy+4,"font-size":p.q==="ours"?14:12.5,"font-weight":p.q==="ours"?700:500,
+      fill:p.q==="ours"?css("--ours"):css("--ink"),"text-anchor":left?"end":"start"},label);
+  }
+}
+draw();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+
+const tb=document.querySelector("#reasons tbody");
+for(const p of P){
+  const tr=document.createElement("tr"); if(p.q==="ours") tr.className="ours";
+  tr.innerHTML=`<td><b>${p.n}</b></td><td class="n">${p.k}</td><td class="n">${p.x}</td><td class="n">${p.y}</td><td>${p.r}</td>`;
+  tb.appendChild(tr);
+}
+</script>
+</body>
+</html>

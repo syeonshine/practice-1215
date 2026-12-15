@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ea">
+  <title>우리 가족 오리탕 만들기 | 오리탕 거리</title>
+  <link rel="stylesheet" href="family-cook.css?v=rain-20261202">
+</head>
+<body>
+  <a class="skip" href="#experience">체험으로 바로가기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="images/logo.png" alt="" width="34" height="44">오리탕 거리</a>
+      <details class="site-menu"><summary aria-label="전체 메뉴 열기">전체 메뉴</summary><nav aria-label="전체 메뉴"><a href="experiences.html">체험 모아보기</a><a href="index.html">홈페이지</a><a href="street.html">거리 지도</a><a href="stores.html">가게 찾기</a><a href="cook.html">오리탕 만드는 법</a><a href="family-cook.html" aria-current="page">가족 체험</a><a href="memory-studio.html">추억 사진관</a><a href="time-travel.html">오리거리 시간여행</a><a href="hidden-street.html">숨은그림찾기</a><a href="street-puzzle.html">둘이 맞추는 골목 퍼즐</a><a href="sign-workshop.html">우리 집 간판 공방</a></nav></details>
+    </div>
+  </header>
+  <main id="experience" class="experience">
+    <a class="breadcrumb" href="experiences.html">체험 모아보기</a>
+    <div class="page-heading"><p class="eyebrow">기다리는 동안, 함께 한 그릇</p><h1>우리 가족 오리탕 만들기</h1></div>
+    <ol class="steps" aria-label="체험 진행 단계">
+      <li data-step="0"><span class="step-dot"></span><span class="step-label">재료 고르기</span></li>
+      <li data-step="1"><span class="step-dot"></span><span class="step-label">맛 더하기</span></li>
+      <li data-step="2"><span class="step-dot"></span><span class="step-label">완성</span></li>
+    </ol>
+    <section class="cooking-panel" aria-labelledby="stage-title">
+      <div class="stage-heading"><p id="stage-kicker" class="stage-kicker">01 · 우리 가족 취향부터</p><h2 id="stage-title" tabindex="-1">들깨는 얼마나 넣을까요?</h2><p id="stage-description">고소하게, 담백하게. 우리 가족의 맛을 골라요.</p></div>
+      <div id="cooking-art" class="cooking-art">
+        <div class="omi-figure"><img src="images/family-omi.png" alt="미나리를 안고 있는 오미"></div>
+        <canvas id="soup" class="soup" width="1240" height="1008" role="img" aria-label="미나리와 들깨를 넣기 전 오리탕 냄비"></canvas>
+        <span id="ingredient-feedback" class="ingredient-feedback" aria-hidden="true"></span>
+      </div>
+      <div id="amount-controls" class="amount-controls">
+        <label class="sr-only" for="amount">들깨의 양</label>
+        <input id="amount" type="range" min="0" max="2" step="1" value="1" aria-valuetext="보통">
+        <div class="amount-options" role="group" aria-label="재료의 양 선택">
+          <button type="button" data-amount="0" aria-pressed="false">조금</button><button type="button" data-amount="1" aria-pressed="false">보통</button><button type="button" data-amount="2" aria-pressed="false">듬뿍</button>
+        </div>
+      </div>
+      <div id="stir-controls" class="stir-controls" hidden>
+        <button id="stir-button" class="stir-button" type="button">한 번 저어주기</button>
+        <div class="stir-meter"><progress id="stir-progress" max="100" value="0" aria-label="냄비 젓기 진행률"></progress><span id="stir-percent">0%</span></div>
+        <p class="gesture-tip">냄비 위를 둥글게 쓸거나 버튼을 4번 눌러도 좋아요.</p>
+      </div>
+      <div id="result-controls" class="result-controls" hidden>
+        <p class="result-caption">역할을 나누고, 함께 만든 한 그릇.<br>우리 가족의 취향을 한 냄비에 담았어요.</p>
+        <label for="family-name">냄비에 어떤 이름을 붙일까요?</label>
+        <input id="family-name" type="text" maxlength="24" value="우리 가족" autocomplete="off" placeholder="예: 우리 남매">
+        <div class="recipe-summary"><span id="perilla-summary"></span><span id="minari-summary"></span></div>
+      </div>
+      <p id="role-guide" class="role-guide"><img src="images/logo.png" width="22" height="27" alt=""><span>한 명이 양을 고르면, 다른 가족이 눌러주세요</span></p>
+      <div class="actions"><button id="next" class="primary" type="button">좋아, 이만큼 넣자</button><button id="back" class="secondary" type="button" hidden>이전 재료로</button></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <div class="experience-footer"><button id="pause" type="button">잠깐 멈추기</button><p>한 휴대폰으로, 가족과 천천히 함께해요.</p></div>
+    <p class="experience-note">우리 가족의 입맛을 담는 가상 요리 체험이에요.<br>실제 음식의 조리법·주문에는 반영되지 않아요.</p>
+    <noscript>체험하려면 브라우저의 자바스크립트를 켜줘. <a href="cook.html">오리탕 만드는 법 보기</a></noscript>
+  <nav class="experience-bottom-nav" aria-label="체험 이전 화면"><a class="experience-back" href="experiences.html" aria-label="이전, 체험 목록으로 돌아가기">이전</a></nav></main>
+  <dialog id="pause-dialog" aria-labelledby="pause-title"><img src="images/omi-avatar.png" alt="" width="88" height="88"><p class="eyebrow">서두르지 않아도 괜찮아요</p><h2 id="pause-title">한 그릇은 여기서 기다릴게요</h2><p>입장 안내를 확인하거나 잠깐 쉬어가세요.<br>이 화면을 열어두면 이어서 할 수 있어요.</p><button id="resume" class="primary" type="button">이어서 만들기</button><a href="index.html">홈페이지로 돌아가기</a></dialog>
+  <dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">새 냄비로 시작할까요?</h2><p>지금 만든 오리탕은 이미지로 먼저 저장할 수 있어요.</p><button id="restart-confirm" class="primary" type="button">응, 새로 만들기</button><button id="restart-cancel" class="secondary" type="button">지금 냄비로 돌아가기</button></dialog>
+  <script type="module" src="family-cook.mjs?v=rain-20261202"></script>
+<script src="omi-bot.js?v=mobile-polish-20261202"></script></body>
+</html>

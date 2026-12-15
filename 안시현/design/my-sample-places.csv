@@ -1,0 +1,6 @@
+﻿place_id,name,type,area,address,close_time,link,source,checked_on
+G01,유동 오리탕 골목,골목,북구 유동,확인 필요 (걷는 시간은 영미오리탕 앞 기준),,,exhibition/showcase-list.md,2026-11-20
+P01,영미오리탕,가게,북구 유동,경양로 126,21:00,,양완수/design/my-sample-package-data.csv (ymatzip),2026-11-20
+P04,풍년오리탕,가게,북구 유동,경양로 125,21:00,,양완수/design/my-sample-package-data.csv,2026-11-20
+S06,에이치에비뉴 호텔 신안점,숙소,북구 신안동,북구 중흥로 92 (지번 북구 신안동 143-3),,https://www.yeogi.com/domestic-accommodations/66864,"안시현/design/my-products.md, 안시현 확인",2026-11-20
+C01,오리무중,카페,북구 유동,경양로 128,21:00,,"양완수/design/my-sample-package-data.csv (네이버 플레이스, 광고 제외)",2026-11-20

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>밸류체인 지도 — 「광주식 보양, 한 그릇」 기획전</title>
+<style>
+  :root{
+    --ink:#1f2328; --sub:#5b6370; --line:#d5d9e0; --bg:#f6f7f9;
+    --red:#d93a3a; --orange:#e8860c; --green:#2e9c4f; --blue:#3b5bdb;
+    --money:#fff3e8; --moneyLabel:#e8590c; --data:#eef2ff; --dataLabel:#3b5bdb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+  .wrap{min-width:1480px;padding:32px 36px 40px}
+  h1{font-size:22px;margin:0 0 4px}
+  .meta{font-size:12px;color:var(--sub);margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:72px repeat(9,1fr);column-gap:22px;row-gap:12px;align-items:stretch}
+  .label{border-radius:10px;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .label.money{background:var(--moneyLabel)} .label.data{background:var(--dataLabel)}
+  .stage{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px 12px 12px;min-height:178px}
+  .stage::after{content:"▶";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:#9aa3af;font-size:11px}
+  .stage.last::after{content:none}
+  .num{font-size:11px;color:var(--sub)}
+  .name{font-weight:700;font-size:15px;margin:2px 0 8px;line-height:1.3}
+  .who{display:inline-block;background:#eef0f3;border-radius:6px;padding:3px 7px;font-size:11.5px;margin-bottom:8px;line-height:1.4}
+  .what{font-size:12px;color:#3d434c;line-height:1.5}
+  .badges{position:absolute;top:-10px;right:8px;display:flex;gap:4px}
+  .b{font-size:10.5px;font-weight:700;color:#fff;border-radius:999px;padding:2px 8px}
+  .b.bn{background:var(--red)} .b.bc{background:var(--orange)} .b.bo{background:var(--green)}
+  .cell{border-radius:10px;padding:9px 10px;font-size:11.5px;line-height:1.5;border:1.5px solid transparent}
+  .cell.money{background:var(--money)} .cell.data{background:var(--data)}
+  .tbd,.stage.tbd{border-style:dashed !important}
+  .stage.tbd{border-color:#9aa3af}
+  .cell.money.tbd{border-color:#f0b98a} .cell.data.tbd{border-color:#a9b8f5}
+  .u{color:#8a919c;font-style:italic}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:12px;color:var(--sub)}
+  .legend span.box{display:inline-block;width:22px;height:14px;border:1.5px dashed #9aa3af;border-radius:4px;vertical-align:middle;margin-right:6px}
+  .foot{margin-top:14px;font-size:11.5px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>밸류체인 지도 — 「광주식 보양, 한 그릇」 기획전</h1>
+  <div class="meta">바탕: 안시현/valuechain/chain.md 1번 합친 표 · 2026-11-24 · 정리 안시현 (팀 토론 전 추천안) · 점선 = 미정이거나 (상상)이 들어 있음</div>
+
+  <div class="grid">
+    <!-- 단계 줄 -->
+    <div></div>
+    <div class="stage"><div class="badges"><span class="b bc">비용</span></div>
+      <div class="num">1</div><div class="name">자료 모으기</div>
+      <div class="who">팀원 4명</div>
+      <div class="what">역사 · 문화(안시현), 네이버 리뷰(박준영), 블로그 후기(김여민), 자연 · 재료(양완수)</div></div>
+    <div class="stage"><div class="badges"><span class="b bc">비용</span><span class="b bo">기회</span></div>
+      <div class="num">2</div><div class="name">캐릭터 · 콘텐츠</div>
+      <div class="who">팀</div>
+      <div class="what">오미 캐릭터 시트, 말투, 먹는 법 카드 · 골목 지도</div></div>
+    <div class="stage"><div class="badges"><span class="b bn">병목</span></div>
+      <div class="num">3</div><div class="name">상품 준비 · 협의</div>
+      <div class="who">팀 · 판매처 4곳</div>
+      <div class="what">태화오리탕 · 전라도미가 · 가치드림마켓 · 곡물제작소, 골목 가게, 숙소. 협의 전</div></div>
+    <div class="stage tbd"><div class="badges"><span class="b bc">비용</span><span class="b bn">병목</span></div>
+      <div class="num">4</div><div class="name">기획전 페이지 · 웹앱</div>
+      <div class="who">팀 · <span class="u">웹앱 담당 미정</span></div>
+      <div class="what">페이지 초안 안시현, 뼈대 제안 박준영, 글꼴 · 적립 카운터 제안 양완수</div></div>
+    <div class="stage tbd"><div class="badges"><span class="b bo">기회</span></div>
+      <div class="num">5</div><div class="name">알리기</div>
+      <div class="who"><span class="u">미정</span></div>
+      <div class="what">오미 말투 SNS 글. 누가 · 어디에 올리는지 미정</div></div>
+    <div class="stage"><div class="badges"><span class="b bo">기회</span></div>
+      <div class="num">6</div><div class="name">고르기</div>
+      <div class="who">손님</div>
+      <div class="what">가게 9곳 · 숙소 6곳 · 카페 중 고름 (웹앱에서 인원 · 날짜 넣기)</div></div>
+    <div class="stage tbd"><div class="badges"><span class="b bn">병목</span><span class="b bo">기회</span></div>
+      <div class="num">7</div><div class="name">구매</div>
+      <div class="who">손님 → 판매처 · 숙소</div>
+      <div class="what">실존 상품 · 숙소 결제. <span class="u">세트 · 굿즈는 누가 파는지 미정</span></div></div>
+    <div class="stage"><div class="badges"><span class="b bc">비용</span><span class="b bo">기회</span></div>
+      <div class="num">8</div><div class="name">받기 · 먹기 · 걷기</div>
+      <div class="who">판매처 · 골목 가게 · 손님</div>
+      <div class="what">판매처 택배, 골목 가게 한 상, 푸른길 산책 · 평상 쉼표</div></div>
+    <div class="stage tbd last"><div class="badges"><span class="b bc">비용</span><span class="b bo">기회</span></div>
+      <div class="num">9</div><div class="name">구매 뒤</div>
+      <div class="who">팀 · <span class="u">문의 담당 미정</span></div>
+      <div class="what">추가 구매 10% 쿠폰, 오미 한 그릇 적립</div></div>
+
+    <!-- 돈 줄 -->
+    <div class="label money">돈</div>
+    <div class="cell money tbd">없음 · <span class="u">수집 비용 미정</span></div>
+    <div class="cell money tbd"><span class="u">미정</span> (작업비 기록 없음)</div>
+    <div class="cell money tbd"><span class="u">미정</span> (판매처 · 가게 · 숙소와 이야기한 적 없음)</div>
+    <div class="cell money tbd"><span class="u">제작 · 호스팅비 미정</span></div>
+    <div class="cell money tbd"><span class="u">미정</span></div>
+    <div class="cell money tbd">가게 → 팀 소개비 · 숙소 → 팀 수수료: <span class="u">미정</span></div>
+    <div class="cell money tbd">손님 → 판매처: 태화 반 마리 36,900원 등<br><span class="u">세트 · 굿즈 가격 (상상) · 팀이 받는 돈 미정</span></div>
+    <div class="cell money tbd">손님 → 가게: 반 마리 40,000원 · 한 마리 60,000원<br><span class="u">오미 선물 · 안내물 제작비 미정</span></div>
+    <div class="cell money tbd">팀 → 손님: 10% 할인 (원가 모르고 정함)<br><span class="u">적립 한 그릇 누가 낼지 미정</span></div>
+
+    <!-- 데이터 줄 -->
+    <div class="label data">데이터</div>
+    <div class="cell data">리뷰 CSV 2개 (박준영 · 김여민) · archive/metadata.csv</div>
+    <div class="cell data">표 없음 (brand/*.md 문서뿐)</div>
+    <div class="cell data">products · bundles · seller_answers <b>0줄</b></div>
+    <div class="cell data tbd">products · packages · package_items<br><span class="u">웹앱 입력 저장 표 미정</span></div>
+    <div class="cell data tbd"><span class="u">미정</span> (표 없음)</div>
+    <div class="cell data">places · walk_times</div>
+    <div class="cell data">orders <b>0줄</b></div>
+    <div class="cell data">places · walk_times · package_items</div>
+    <div class="cell data tbd">orders의 coupon_used 칸 <b>0줄</b><br><span class="u">적립 개수 표 미정</span></div>
+  </div>
+
+  <div class="legend">
+    <span><span class="b bn">병목</span> 막히면 다음 단계로 못 간다</span>
+    <span><span class="b bc">비용</span> 팀이 돈이나 시간을 쓴다</span>
+    <span><span class="b bo">기회</span> 비슷한 기업이 잘한 것을 넣을 수 있다</span>
+    <span><span class="box"></span>미정 · (상상)이 들어 있음</span>
+    <span>▶ 상품과 손님이 가는 방향</span>
+  </div>
+  <div class="foot">표에 없는 것은 더하지 않았다. 고칠 때는 chain.md 표를 고치고 다시 그린다.</div>
+</div>
+</body>
+</html>

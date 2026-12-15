@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홍보 결과 리포트 — 김여민</title>
+<style>
+  :root { --bg:#F8F9F4; --ink:#2B2F2A; --deep:#234A36; --warm:#C8692E; --soft:#E8F0E0; --line:#D9DCD2; --grey:#6B6F68; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-size: 17px; line-height: 1.7; word-break: keep-all; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
+  .top h1 { font-size: 32px; line-height: 1.3; color: var(--deep); font-weight: 800; }
+  .top p { color: var(--grey); font-size: 14px; margin-top: 8px; }
+  section { margin-top: 40px; padding-top: 28px; border-top: 2px solid var(--deep); }
+  .no { font-size: 14px; font-weight: 800; color: var(--warm); letter-spacing: 1px; }
+  h2 { font-size: 26px; color: var(--deep); font-weight: 800; margin-top: 4px; }
+  .lead { margin-top: 12px; }
+  .say { font-size: 22px; font-weight: 800; color: var(--deep); line-height: 1.5; margin-top: 14px; }
+  .big { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .big div { flex: 1 1 180px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .big b { display: block; font-size: 44px; line-height: 1.1; color: var(--deep); font-weight: 800; }
+  .big b.warn { color: var(--warm); }
+  .big span { display: block; font-size: 14px; color: var(--grey); margin-top: 6px; }
+  .tw { overflow-x: auto; margin-top: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 17px; min-width: 520px; }
+  th { background: var(--deep); color: var(--bg); text-align: left; padding: 10px 14px; font-weight: 800; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); background: #FDFDFA; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--soft); }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .miss { color: var(--grey); }
+  .note { font-size: 14px; color: var(--grey); margin-top: 10px; }
+  ul.dots { margin-top: 12px; padding-left: 1.2em; }
+  ul.dots li + li { margin-top: 6px; }
+  ol.next { margin-top: 14px; padding-left: 0; list-style: none; counter-reset: n; }
+  ol.next li { counter-increment: n; position: relative; padding: 14px 0 14px 48px; border-bottom: 1px solid var(--line); }
+  ol.next li::before { content: counter(n); position: absolute; left: 0; top: 10px; font-size: 26px; font-weight: 800; color: var(--warm); }
+  ol.next b { color: var(--deep); }
+  a { color: var(--deep); }
+  .src { font-size: 14px; color: var(--grey); margin-top: 6px; word-break: break-all; }
+  footer { margin-top: 48px; font-size: 14px; color: var(--grey); }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="top">
+    <h1>오리탕집 9곳 한눈에 · 홍보 결과</h1>
+    <p>김여민 · 2026-12-09 · 관리자 화면 2곳(ChatGPT Sites · Vercel) 12/7~12/9 기록, 한국 시간 기준 · 숫자 원본: <code>marketing/log.md</code></p>
+  </div>
+
+  <!-- 1 -->
+  <section id="s1">
+    <p class="no">1 · 결론</p>
+    <h2>한 문장으로</h2>
+    <p class="say">사람들이 가게를 열어 보기는 했지만, 전화 · 길찾기 버튼 클릭은 아직 0건이에요.</p>
+    <p class="lead">클릭한 브라우저가 몇 개뿐이라, 지금은 “잘 된다 · 안 된다”를 말하기보다 <b>기록이 제대로 쌓이는지 확인한 단계</b>예요.</p>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <p class="no">2 · 우리 숫자</p>
+    <h2>관리자 화면에 나온 숫자</h2>
+    <p class="lead">두 사이트는 따로 세요. 같은 사람이 두 곳을 다 봤을 수 있어서 <b>더하지 않았어요.</b></p>
+
+    <div class="big">
+      <div><b>27</b><span>Vercel 페이지 방문<br>(목표 30 · 새로고침도 포함)</span></div>
+      <div><b>4</b><span>Vercel에서 무엇이든 클릭한 브라우저<br>(목표 5)</span></div>
+      <div><b class="warn">0</b><span>전화 · 길찾기 클릭<br>(두 사이트 모두)</span></div>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>칸</th><th style="text-align:right">ChatGPT Sites</th><th style="text-align:right">Vercel</th></tr></thead>
+        <tbody>
+          <tr><td>페이지 방문</td><td class="n">29</td><td class="n">27</td></tr>
+          <tr><td>클릭</td><td class="n">20</td><td class="n">28</td></tr>
+          <tr><td>방문한 브라우저</td><td class="n">20</td><td class="n">9</td></tr>
+          <tr><td>클릭한 브라우저</td><td class="n">2</td><td class="n">4</td></tr>
+          <tr><td>가게 열기</td><td class="n">10</td><td class="n">6</td></tr>
+          <tr><td>조건 버튼 (주차 · 유아의자 등)</td><td class="n">0</td><td class="n">17</td></tr>
+          <tr><td>전화 · 길찾기</td><td class="n">0</td><td class="n">0</td></tr>
+          <tr><td>게시물 조회수 (목표 300)</td><td class="n miss">못 봄</td><td class="n miss">못 봄</td></tr>
+          <tr><td>블로그에서 들어온 방문 (내 채널)</td><td class="n miss">못 봄</td><td class="n miss">못 봄</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="dots">
+      <li>Vercel에서 가장 많이 누른 것은 <b>주차 버튼(4번)</b>이에요. 다만 2개 브라우저에서 나온 숫자라 “주차가 제일 중요하다”고 말하기는 일러요.</li>
+      <li>기록은 12월 7일(공개 첫날)에 몰려 있어요. 팀원이 시험으로 누른 클릭이 섞였을 수 있어요.</li>
+      <li>“못 봄”은 관리자 화면에 그 칸이 없다는 뜻이에요. 블로그 링크에 태그(UTM)를 달지 않아서 블로그 방문은 따로 셀 수 없었어요.</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <p class="no">3 · 바깥 비교</p>
+    <h2>비슷한 서비스 두 곳과 시장 숫자 하나</h2>
+    <p class="lead">“줄 앞에서 정하기”를 돕는 서비스로, 대기 줄을 앱으로 대신 서 주는 두 곳과 비교했어요.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>서비스</th><th>손님에게 해 주는 것</th><th>공개된 숫자</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>캐치테이블</b></td>
+            <td>가게에 줄을 걸어 두고 차례가 되면 알려 줘요. 가게 한 곳에 줄을 서는 방식이에요.</td>
+            <td>누적 가입자 <b>1,500만 명</b> (2026-09-03 기준) · 웨이팅 이용 2년 새 <b>2.1배</b></td>
+          </tr>
+          <tr>
+            <td><b>테이블링</b></td>
+            <td>휴대폰 번호와 인원을 넣으면 입장 순서를 실시간으로 알려 줘요(원격 줄서기).</td>
+            <td>월간 이용자 <b>95만 명</b> · 누적 가입 약 <b>300만 명</b> (2022년 기사 기준이라 지금과 다를 수 있음)</td>
+          </tr>
+          <tr>
+            <td><b>우리 (오리탕집 9곳 한눈에)</b></td>
+            <td>줄을 서 주지는 못해요. 대신 골목 9곳을 같은 기준으로 보여 줘서 <b>기다릴지, 옆집으로 옮길지</b> 고르게 해요.</td>
+            <td>방문 브라우저 <b>9개</b> (Vercel)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="big">
+      <div><b>154.1만 회</b><span>2025년 1년 동안 광주로 간 관광여행 횟수 (국민여행조사 2025, 표 2-2-4)</span></div>
+    </div>
+
+    <ul class="dots">
+      <li>두 앱은 <b>“줄을 대신 서기”</b>로 이미 많은 사람이 써요. 줄 앞에서 휴대폰을 여는 습관은 있다는 뜻이에요.</li>
+      <li>우리는 <b>“어디로 갈지 고르기”</b>라서 겹치지 않아요. 다만 오리탕 골목 가게가 이런 앱에 들어 있는지는 <b>못 봄</b>이에요.</li>
+      <li>광주로 오는 여행이 1년에 154.1만 회인데 우리 사이트 방문은 아직 두 자릿수예요. 홍보 링크를 더 넓게 뿌릴 여지가 커요.</li>
+    </ul>
+
+    <p class="src">출처<br>
+      캐치테이블: <a href="https://www.hankyung.com/article/202609105899g">https://www.hankyung.com/article/202609105899g</a> (한국경제, 2026-09-10)<br>
+      테이블링: <a href="https://www.kpinews.kr/newsView/179549252961362">https://www.kpinews.kr/newsView/179549252961362</a> (KPI뉴스, 2022-12-22)<br>
+      시장 숫자: <a href="https://know.tour.go.kr">https://know.tour.go.kr</a> (문화체육관광부 · 한국문화관광연구원 「2025년 국민여행조사 보고서 -통계편-」 303쪽, 팀 <code>market/size.md</code>)
+    </p>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <p class="no">4 · 다음에 할 것</p>
+    <h2>다음에 할 것 3개</h2>
+    <ol class="next">
+      <li><b>블로그 링크에 태그(UTM) 달기.</b><br>내 채널(블로그)에서 몇 명이 왔는지 따로 셀 수 있게 해요.</li>
+      <li><b>전화 · 길찾기 버튼이 기록되는지 확인하기.</b><br>0이 “아무도 안 눌렀다”인지 “기록이 안 된다”인지 팀과 확인해요.</li>
+      <li><b>팀원 휴대폰은 관리자 제외 설정 켜기.</b><br>시험으로 누른 클릭이 섞이지 않게 하고, 일주일 뒤 같은 표로 다시 봐요.</li>
+    </ol>
+  </section>
+
+  <footer>수업용 기획안이며, 소개한 가게 · 판매처와 제휴하지 않았습니다.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+번호,자산명,유형,설명,근거자료,근거수
+1,광주식 오리탕 집 레시피,산업(먹거리),오리를 데쳐 된장·고춧가루로 양념하고 토란대·들깨로 끓인 뒤 미나리를 마지막에 넣는 4인분 레시피다. 블로그 3곳이 거의 같은 순서다.,post-oritang-recipe-onehour.md;post-oritang-recipe-mongglee.md;post-oritang-recipe-danpoong.md;post-team-cook-page.md,4
+2,들깨 초장 (찍어 먹는 소스),산업(먹거리),고추장·식초·설탕에 들깨가루를 섞은 소스로 미나리와 오리를 찍어 먹는다. 레시피 3곳 모두 있고 집 조리 후기 5건에 나온다.,post-oritang-recipe-onehour.md;post-oritang-recipe-mongglee.md;post-oritang-recipe-danpoong.md;post-home-cook-blogs.md,4
+3,생오리 (통오리·슬라이스·가슴살),자연·재료,국내산 통오리 2kg 백숙용은 1만 3천 원대부터·슬라이스 1kg은 9천 9백 원부터 팔린다. 집 조리 후기에서 통오리 10건·슬라이스 9건으로 비슷하게 쓴다.,post-price-whole-duck.md;post-price-duck-breast.md;post-price-duck-slice.md;post-home-cook-blogs.md,4
+4,들깨 (들깨가루·통들깨),자연·재료,집에서 끓인 사람 25명 중 20명이 들깨가루·3명이 통들깨를 썼다. 국산 들깨가루 500g은 1만 1천 5백 원부터다.,post-price-perilla-seed.md;post-price-perilla-powder.md;post-team-products.md;post-home-cook-blogs.md,4
+5,토란대,자연·재료,광주식 오리탕의 표시로 소개되지만 집 조리 후기에서는 7건만 썼다. 삶은 국산 토란대 500g이 7천 원대다.,post-price-taro-stem.md;post-oritang-recipe-danpoong.md;post-home-cook-blogs.md,3
+6,미나리 (광산 동곡 미나리 포함),자연·재료,마지막에 넣어 데쳐 먹는다. 광주 광산구 동곡 미나리 1kg이 1만 1천 원대에 팔린다. 집 조리 후기 13건에 나온다.,post-price-minari.md;post-team-products.md;post-home-cook-blogs.md,3
+7,오리탕 택배·밀키트 (R1·R2),산업(먹거리),끓이기 어려운 사람을 위한 대안. 집 조리 후기에서도 밀키트·택배를 산 글이 4건 있다.,post-team-products.md;post-home-cook-blogs.md,2
+8,골목 9곳 지도·가게 카드,역사·문화,비교 인증을 할 골목 가게 9곳 위치·영업시간·걷는 시간 데이터가 팀 홈페이지에 있다.,post-team-stores-map.md,1
+9,오미 캐릭터·말투,커뮤니티,팀이 만든 캐릭터와 말투 3가지. 레시피 카드·인증 안내에 그대로 쓴다.,post-team-goods-price.md,1
+10,레시피 따라하기 인증 방식 (식약처·식생활교실),커뮤니티,레시피로 요리→SNS 게시→구글폼 캡처 인증. 식약처 50명·식생활교실 100명 규모로 운영했다.,post-mfds-recipe-challenge.md;post-mafra-recipe-pick-event.md,2
+11,특산물 요리 체험기 공모 (진도),커뮤니티,지역 특산물 요리·시식 SNS 체험기 10명/팀을 뽑아 상품권(1등 100만 원)을 줬다.,post-jindo-taste-review-contest.md,1
+12,레시피+재료 판매 한 화면 (단풍미인쇼핑몰),산업(먹거리),지자체 쇼핑몰이 오리탕 레시피 글 끝에 자기 토란대 판매 링크를 붙였다.,post-oritang-recipe-danpoong.md,1
+13,집 조리 후기 25건 (블로그),커뮤니티,집에서 오리탕을 끓인 블로그 후기 25건. 누린내 걱정 21·가족에게 끓임 18·광주 맛 비교 3건이 나온다.,post-home-cook-blogs.md,1
+14,방문 영수증 인증 방식 (대구 동구),커뮤니티,지정음식점 5천 원 이상 이용 뒤 영수증 리뷰·해시태그로 인증하면 매주 추첨해 밀키트를 준 지자체 사례(100명).,post-daegu-donggu-receipt-review-event.md,1
+15,구매 인증 + 개인정보 안내 문구 (농촌진흥청),커뮤니티,구매 인증샷+해시태그+네이버폼. "경품 발송 외 사용 안 함·종료 후 파기"를 공지에 적었다.,post-rda-buy-proof-challenge.md,1
+16,경품·개인정보·식품판매 법령 원문,커뮤니티,소득세법 제84조(건별 5만 원)·개인정보 보호법 제15조·제21조·식품위생법 시행령 제21조·제25조·전자상거래법 제20조를 원문으로 확인했다.,post-law-income-tax-84.md;post-law-privacy-15-21.md;post-law-food-sanitation-decree.md;post-law-ecommerce-act.md,4
